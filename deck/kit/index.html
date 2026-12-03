@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<script>
+try {
+  const theme = localStorage.getItem('deck-theme');
+  if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme;
+} catch (_) {}
+</script>
+<title>vibe-demo kit</title>
+<style>
+@font-face{font-family:Fraunces;src:url(../vendor/fonts/fraunces/files/fraunces-latin-opsz-normal.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:Plex;src:url(../vendor/fonts/ibm-plex-sans/files/ibm-plex-sans-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Plex;src:url(../vendor/fonts/ibm-plex-sans/files/ibm-plex-sans-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:JBM;src:url(../vendor/fonts/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2) format("woff2");font-weight:100 800;font-display:swap}
+:root{
+  color-scheme:light dark;
+  --bg:#12100e;--panel:#1c1916;--panel-2:#24201c;--fg:#efe7da;--body:#d6cdbf;--muted:#a39a8c;--faint:#776e62;
+  --accent:#ff5a36;--teal:#8fc1b5;--amber:#e8b04a;--good:#9cc982;
+  --ring:0 2px 4px rgb(0 0 0/30%),0 0 0 .5px rgb(255 255 255/16%);
+}
+@media (prefers-color-scheme:light){
+  :root:not([data-theme]){
+    --bg:#f7f3ec;--panel:#fffdf9;--panel-2:#ebe4da;--fg:#201a16;--body:#342c26;--muted:#62564d;--faint:#6d6055;
+    --accent:#b7381d;--teal:#216b60;--amber:#815000;--good:#386a2c;
+    --ring:0 2px 6px rgb(51 36 22/10%),0 0 0 1px rgb(51 36 22/14%);
+  }
+}
+:root[data-theme="light"]{
+  color-scheme:light;
+  --bg:#f7f3ec;--panel:#fffdf9;--panel-2:#ebe4da;--fg:#201a16;--body:#342c26;--muted:#62564d;--faint:#6d6055;
+  --accent:#b7381d;--teal:#216b60;--amber:#815000;--good:#386a2c;
+  --ring:0 2px 6px rgb(51 36 22/10%),0 0 0 1px rgb(51 36 22/14%);
+}
+:root[data-theme="dark"]{color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--body);font:16px/1.55 Plex,system-ui,sans-serif}
+main{max-width:860px;margin:0 auto;padding:28px 22px 72px}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:22px}
+.back{color:var(--teal);text-decoration:none;font:600 14px JBM,monospace}
+.back:hover{text-decoration:underline}
+.theme-control{display:flex;align-items:center;gap:8px;padding:5px 10px;border-radius:8px;background:var(--panel);color:var(--body);box-shadow:var(--ring);font:13px Plex,sans-serif}
+.theme-control select{color:var(--fg);background:var(--panel);border:1px solid var(--faint);border-radius:4px;font:inherit;padding:2px 4px}
+h1{font:600 38px/1.1 Fraunces,Georgia,serif;color:var(--fg);margin:0 0 8px}
+h2{font:600 22px/1.2 Fraunces,Georgia,serif;color:var(--fg);margin:28px 0 10px}
+p.k{font:600 13px JBM,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin:0 0 6px}
+a{color:var(--teal)}
+b{color:var(--fg)}
+code{font-family:JBM,monospace;font-size:.88em;background:var(--panel-2);padding:1px 6px;border-radius:4px;color:var(--amber)}
+.grid2{display:grid;grid-template-columns:1fr;gap:16px;margin:14px 0}
+.card{background:var(--panel);border-radius:12px;padding:16px 18px;box-shadow:var(--ring)}
+.card-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.card h3{margin:0 0 6px;font:600 19px Fraunces,Georgia,serif;color:var(--fg)}
+.card p{margin:0 0 10px;font-size:15px}
+.badge{display:inline-block;font:600 11px JBM,monospace;text-transform:uppercase;letter-spacing:.1em;color:var(--teal);margin-bottom:6px}
+.codewrap{position:relative;margin:10px 0}
+pre{font:13.5px/1.5 JBM,monospace;background:var(--panel-2);color:var(--fg);border-radius:10px;padding:12px 76px 12px 14px;overflow:auto;margin:0;box-shadow:var(--ring)}
+.copy{position:absolute;top:8px;right:8px;border:0;border-radius:6px;padding:4px 10px;background:var(--panel);color:var(--fg);box-shadow:var(--ring);font:600 12px JBM,monospace;cursor:pointer}
+.copy:hover{color:var(--accent)}
+.copy.ok{color:var(--good)}
+ol.steps{padding-left:22px;margin:12px 0}
+ol.steps li{margin-bottom:12px}
+.prompt{display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:4px}
+.copy-inline{border:0;border-radius:6px;padding:2px 8px;background:var(--panel);color:var(--teal);box-shadow:var(--ring);font:600 12px JBM,monospace;cursor:pointer}
+.copy-inline:hover{color:var(--accent)}
+.note{border-left:3px solid var(--teal);background:var(--panel);border-radius:0 10px 10px 0;padding:10px 14px;margin:16px 0;font-size:15px;box-shadow:var(--ring)}
+.warn{border-left:3px solid var(--accent);background:var(--panel);border-radius:0 10px 10px 0;padding:10px 14px;margin:16px 0;font-size:15px;box-shadow:var(--ring)}
+</style>
+</head>
+<body>
+<main>
+  <div class="topbar">
+    <a class="back" href="../">← Back to slides</a>
+    <label class="theme-control">Theme
+      <select id="theme-select" aria-label="Color theme">
+        <option value="system">System</option>
+        <option value="light">Light</option>
+        <option value="dark">Dark</option>
+      </select>
+    </label>
+  </div>
+
+  <p class="k">Follow-along kit</p>
+  <h1>vibe-demo</h1>
+  <p>Portable config that turns the talk's practices into working files for <b>OpenCode</b> or <b>Google Antigravity</b>: <code>AGENTS.md</code>, portable <code>.agents/skills/</code> (<code>deslop</code> + <code>security-check</code>), plus OpenCode's <code>/deslop</code> command and read-only <code>reviewer</code> subagent. <a href="vibe-demo.tar.gz">Download vibe-demo.tar.gz</a>.</p>
+
+  <h2>Prerequisites</h2>
+  <p>Confirm <code>bun</code> and <code>git</code> are available before starting:</p>
+  <div class="codewrap">
+    <pre id="prereq-cmd">bun --version || curl -fsSL https://bun.sh/install | bash
+git --version</pre>
+    <button class="copy" data-copy="prereq-cmd">Copy</button>
+  </div>
+
+  <h2>Pick your harness (both have free models)</h2>
+  <div class="grid2">
+    <div class="card">
+      <span class="badge">Option A · Terminal</span>
+      <h3>OpenCode</h3>
+      <p>Zero signup, one binary, built-in free models via <code>/models</code>.</p>
+      <div class="codewrap">
+        <pre id="opencode-cmd">curl -fsSL https://opencode.ai/v2/install | bash
+curl -fsSL <span data-tar-url>./vibe-demo.tar.gz</span> | tar xz
+cd vibe-demo &amp;&amp; git init -q &amp;&amp; git add -A &amp;&amp; git commit -qm "kit" &amp;&amp; opencode</pre>
+        <button class="copy" data-copy="opencode-cmd">Copy</button>
+      </div>
+    </div>
+    <div class="card">
+      <span class="badge">Option B · IDE / App / CLI</span>
+      <h3>Google Antigravity</h3>
+      <p>Visual AI-first IDE / App or <code>agy</code> CLI with free Gemini tier on a Google account. Download at <a href="https://antigravity.google/download" target="_blank" rel="noopener">antigravity.google/download</a>.</p>
+      <div class="codewrap">
+        <pre id="agy-cmd">curl -fsSL <span data-tar-url>./vibe-demo.tar.gz</span> | tar xz
+cd vibe-demo &amp;&amp; git init -q &amp;&amp; git add -A &amp;&amp; git commit -qm "kit"
+# Open vibe-demo in Antigravity IDE/App, or run: agy</pre>
+        <button class="copy" data-copy="agy-cmd">Copy</button>
+      </div>
+    </div>
+  </div>
+
+  <h2>Nine steps (matches slide numbers)</h2>
+  <ol class="steps">
+    <li><b>Get the kit</b> — run Option A or Option B above to extract <code>vibe-demo</code>, initialize git, and open your harness.</li>
+    <li><b>Pick a free model</b> — OpenCode: <code>/models</code> (e.g. <code>big-pickle</code>). Antigravity: select a free-tier Gemini model.</li>
+    <li><b>Interview → spec</b> — OpenCode: <code>Shift+Tab</code> to <b>plan</b> (read-only). Antigravity: use <code>/grill-me</code> or Planning mode. Send:
+      <div class="prompt"><code id="p-interview">Interview me one question at a time until you could write a spec for a Bun + SQLite URL shortener API.</code><button class="copy-inline" data-copy="p-interview">Copy</button></div>
+      When finished, switch to <b>build</b> (<code>Shift+Tab</code> in OpenCode) and send: <code>Write that spec to SPEC.md.</code>
+    </li>
+    <li><b>Build test-first</b> — start a fresh session (<code>/new</code> in OpenCode, new conversation in Antigravity) and send:
+      <div class="prompt"><code id="p-build">Implement @SPEC.md test-first. Run bun test and show me the output.</code><button class="copy-inline" data-copy="p-build">Copy</button></div>
+    </li>
+    <li><b>Run the check yourself</b> — <code>!bun test</code> (or run <code>bun test</code> in the terminal).</li>
+    <li><b>Checkpoint</b> — <code>!git add -A</code> to create a save point and stage new files so diff-based review sees them.</li>
+    <li><b>Remove slop</b> — OpenCode: <code>/deslop</code>. Antigravity: <code>Run the deslop skill.</code></li>
+    <li><b>Fresh review</b> — OpenCode: <code>Use the reviewer subagent to review my changes.</code> Antigravity: open a fresh session or subagent and ask it to review the diff against <code>@SPEC.md</code> (skip style).</li>
+    <li><b>Security pass</b> — <code>Run the security-check skill.</code></li>
+  </ol>
+
+  <div class="note"><b>Stuck or looping? (Two-strike rule)</b> — Use <code>/undo</code> (or visual diff revert), inspect the real error yourself, narrow the spec, and restart in a fresh session. If the free model pinned in <code>.opencode/agents/reviewer.md</code> has rotated out, update or delete its <code>model:</code> line.</div>
+  <div class="warn"><b>Privacy note:</b> Free models change often, and several retain prompts to improve models. Use this demo repo—never paste company code, <code>.env</code> files, or secrets.</div>
+</main>
+<script>
+const themeSelect = document.getElementById('theme-select');
+themeSelect.value = document.documentElement.dataset.theme || 'system';
+themeSelect.addEventListener('change', () => {
+  const theme = themeSelect.value;
+  if (theme === 'system') delete document.documentElement.dataset.theme;
+  else document.documentElement.dataset.theme = theme;
+  try {
+    if (theme === 'system') localStorage.removeItem('deck-theme');
+    else localStorage.setItem('deck-theme', theme);
+  } catch (_) {}
+});
+if (location.protocol.startsWith('http')) {
+  const tarUrl = new URL('vibe-demo.tar.gz', location.href).href;
+  document.querySelectorAll('[data-tar-url]').forEach(el => { el.textContent = tarUrl; });
+}
+document.querySelectorAll('[data-copy]').forEach(btn => {
+  btn.addEventListener('click', async () => {
+    const el = document.getElementById(btn.dataset.copy);
+    if (!el) return;
+    try {
+      await navigator.clipboard.writeText(el.textContent.trim());
+      const prev = btn.textContent;
+      btn.textContent = 'Copied';
+      btn.classList.add('ok');
+      setTimeout(() => { btn.textContent = prev; btn.classList.remove('ok'); }, 1500);
+    } catch (_) {}
+  });
+});
+</script>
+</body>
+</html>
