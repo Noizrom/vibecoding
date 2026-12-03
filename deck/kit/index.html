@@ -50,7 +50,8 @@ p.k{font:600 13px JBM,monospace;letter-spacing:.14em;text-transform:uppercase;co
 a{color:var(--teal)}
 b{color:var(--fg)}
 code{font-family:JBM,monospace;font-size:.88em;background:var(--panel-2);padding:1px 6px;border-radius:4px;color:var(--amber)}
-.grid2{display:grid;grid-template-columns:1fr;gap:16px;margin:14px 0}
+p code, li code{overflow-wrap:anywhere}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;margin:14px 0}
 .card{background:var(--panel);border-radius:12px;padding:16px 18px;box-shadow:var(--ring)}
 .card-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .card h3{margin:0 0 6px;font:600 19px Fraunces,Georgia,serif;color:var(--fg)}
@@ -59,6 +60,7 @@ code{font-family:JBM,monospace;font-size:.88em;background:var(--panel-2);padding
 .codewrap{position:relative;margin:10px 0}
 pre{font:13.5px/1.5 JBM,monospace;background:var(--panel-2);color:var(--fg);border-radius:10px;padding:12px 76px 12px 14px;overflow:auto;margin:0;box-shadow:var(--ring)}
 .copy{position:absolute;top:8px;right:8px;border:0;border-radius:6px;padding:4px 10px;background:var(--panel);color:var(--fg);box-shadow:var(--ring);font:600 12px JBM,monospace;cursor:pointer}
+@media (max-width:540px){pre{white-space:pre-wrap;overflow-wrap:anywhere}}
 .copy:hover{color:var(--accent)}
 .copy.ok{color:var(--good)}
 ol.steps{padding-left:22px;margin:12px 0}
