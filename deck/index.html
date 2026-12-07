@@ -15,7 +15,7 @@ try {
 <link rel="stylesheet" href="vendor/reveal/reset.css">
 <link rel="stylesheet" href="vendor/reveal/reveal.css">
 <link rel="stylesheet" href="vendor/plugin/highlight/monokai.css">
-<link rel="stylesheet" href="style.css?v=6">
+<link rel="stylesheet" href="style.css?v=7">
 </head>
 <body>
 <label class="theme-control">Theme
@@ -33,7 +33,7 @@ try {
   <p class="kicker">Knowledge sharing - 2026</p>
   <h1>Agentic Coding</h1>
   <p class="sub">From Autocomplete to Autonomous Engineering</p>
-  <p class="muted" style="margin-top:24px">Rafael Joar, Joerell, and Romeo</p>
+  <p class="muted" style="margin-top:24px">Joerell, Rafael Joar, and Romeo</p>
   <aside class="notes">Opening: Brief, practical overview of Agentic Coding -  what it is, how it differs from vibe coding, the core loop, best practices, real-world impact, and a hands-on activity at the end.</aside>
 </section>
 
@@ -216,14 +216,25 @@ try {
 <!-- ============ 4. IMPACT & TAKEAWAY ============ -->
 <section>
   <p class="kicker">Evidence</p>
-  <h2>Real-World Impact</h2>
-  <div class="stats stagger">
-    <div><b>79%</b><span>faster delivery reported by Rakuten</span></div>
-    <div><b>50%</b><span>faster delivery at Modus Create / Tweag</span></div>
-    <div><b>30%</b><span>fewer engineers needed per project</span></div>
+  <h2>Speed vs. Code Quality</h2>
+  <div class="stagger two" style="margin-top:20px">
+    <div class="card">
+      <b>Speed: perception vs. reality</b>
+      <ul class="tight">
+        <li><b>Ad-hoc prompting:</b> Devs <em>feel</em> faster, but METR's RCT found complex repo tasks can actually take longer without structure.</li>
+        <li><b>Structured agents:</b> Specs, lean context, and parallel worktrees turn raw generation speed into real delivery gains.</li>
+      </ul>
+    </div>
+    <div class="card warn">
+      <b>Code quality &amp; security</b>
+      <ul class="tight">
+        <li><b>Unchecked output:</b> Astra Security &amp; Keybrum studies flag high rates of vulnerabilities, bloat, and silent regressions in vibe-coded apps.</li>
+        <li><b>With guardrails:</b> Automated tests, linters, and fresh-context review keep quality high at agent speed.</li>
+      </ul>
+    </div>
   </div>
-  <p class="foot">When paired with clear specs, automated checks, and strong engineering review.</p>
-  <aside class="notes">Real-world case studies show significant speedups when teams adopt structured agentic workflows rather than ad-hoc prompting.</aside>
+  <p class="src">Sources: METR productivity RCT (2025/2026) · Astra Security &amp; Keybrum (2026) · Google SDLC &amp; Thoughtworks</p>
+  <aside class="notes">Speed alone is a trap: METR showed devs often overestimate AI speedups on mature repos, and Astra/Keybrum show unreviewed AI code introduces security flaws and slop. Real impact comes from pairing speed with specs, deterministic checks, and review.</aside>
 </section>
 
 <section class="quote">

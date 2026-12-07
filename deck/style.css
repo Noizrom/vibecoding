@@ -190,6 +190,7 @@ svg .t2 { font-size: 21px; fill: var(--muted); }
 .steps > div.bad { box-shadow: var(--ring-accent); }
 
 .two { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; align-items: start; margin-top: 10px; }
+.three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; align-items: stretch; margin-top: 10px; }
 .card { padding: 22px 24px; position: relative; }
 .card .src { position: static; margin-top: 10px; }
 .card.warn { box-shadow: var(--ring-accent); }
