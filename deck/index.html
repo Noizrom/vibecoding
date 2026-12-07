@@ -30,686 +30,216 @@ try {
 
 <!-- ============ OPENING ============ -->
 <section class="title">
-  <p class="kicker">Knowledge sharing · 2026</p>
-  <h1>From <span class="strike">vibe coding</span><br>to <em>agentic engineering</em></h1>
-  <p class="sub">What changes when AI writes most of the code, and what daily use of agents actually teaches.</p>
-  <aside class="notes">Opening. Promise: practical, not hype. By the end people should know where they sit on the spectrum, have a checklist, and have run the whole flow themselves on free models in OpenCode or Google Antigravity. This deck was researched, written and published by an agent.</aside>
-</section>
-
-<section>
-  <p class="kicker">Context</p>
-  <h2>Most of the code here isn't typed by hand</h2>
-  <div class="stats stagger">
-    <div><b data-count="2020">2020</b><span>started with Python</span></div>
-    <div><b data-count="98">98</b><span>agent skills installed</span></div>
-    <div><b data-count="18">18</b><span>model roles routed by job</span></div>
-    <div><b data-count="9">9</b><span>Cloudflare tunnels agents can manage</span></div>
-  </div>
-  <p class="foot">Counts taken from the live config on the day this deck was built.</p>
-  <aside class="notes">Started Python ~2020, now agents do most implementation, some code still by hand. Numbers come from ~/.omp/agent (skills dir, config.yml modelRoles) and the devops MCP tunnel list. The point isn't the numbers; it's that this is a daily-driver setup, not a demo.</aside>
+  <p class="kicker">Knowledge sharing - 2026</p>
+  <h1>Agentic Coding</h1>
+  <p class="sub">From Autocomplete to Autonomous Engineering</p>
+  <p class="muted" style="margin-top:24px">Rafael Joar, Joerell, and Romeo</p>
+  <aside class="notes">Opening: Brief, practical overview of Agentic Coding -  what it is, how it differs from vibe coding, the core loop, best practices, real-world impact, and a hands-on activity at the end.</aside>
 </section>
 
 <section>
   <p class="kicker">Agenda</p>
-  <h2>Five parts</h2>
+  <h2>What we'll cover</h2>
   <ol class="agenda stagger">
-    <li><span><b>The spectrum</b> · what "vibe coding" actually means now</span></li>
-    <li><span><b>The evidence</b> · productivity and security, honestly</span></li>
-    <li><span><b>My harness</b> · skills, MCP, memory, orchestration</span></li>
-    <li><span><b>The practices</b> · what to copy on Monday, AI slop included</span></li>
-    <li><span><b>Hands-on</b> · run the whole flow on free models (OpenCode or Antigravity)</span></li>
+    <li><span><b>The shift</b> - what agentic coding is &amp; how AI tools evolved</span></li>
+    <li><span><b>Agentic vs. Vibe</b> - planning, context, validation, scalability</span></li>
+    <li><span><b>The loop &amp; practices</b> - gather, plan, implement, verify &amp; guardrails</span></li>
+    <li><span><b>Impact &amp; takeaway</b> - real-world results and engineering judgment</span></li>
+    <li><span><b>Hands-on activity</b> - run the whole flow yourself on free models</span></li>
   </ol>
-  <aside class="notes">Timing: ~35–40 minutes of talk, then 20 minutes hands-on. Parts 1–2 are the argument, 3 is the setup (skim fast if tight on time), 4 is what to copy, 5 is them typing. Flag early that the kit is a QR at the end.</aside>
+  <aside class="notes">Concise 4-part walkthrough followed by the hands-on activity at the end.</aside>
 </section>
 
+<!-- ============ 1. WHAT IS AGENTIC CODING & EVOLUTION ============ -->
 <section>
-  <p class="kicker">Before we start · vocabulary</p>
-  <h2>The words, quickly</h2>
-  <table class="roles map stagger">
-    <thead><tr><th>Term</th><th>What it means here</th></tr></thead>
-    <tbody>
-      <tr><td><b>Model</b></td><td>A text predictor. Knows nothing about your repo until it's told or allowed to look.</td></tr>
-      <tr><td><b>Prompt</b></td><td>What you type. A one-shot instruction with no memory of its own.</td></tr>
-      <tr><td><b>Context</b></td><td>Everything in the window now: prompt, files read, tool output, history. Finite, and worse as it fills.</td></tr>
-      <tr><td><b>Agent</b></td><td>A model in a loop with tools: it reads, runs, edits, checks, repeats.</td></tr>
-      <tr><td><b>Harness</b></td><td>The program around the model — tools, permissions, rules, checks, sessions. OpenCode, Antigravity, Claude Code, OMP, T3 Code.</td></tr>
-      <tr><td><b>MCP</b></td><td>The standard plug for agent capabilities: shell, git, browser, a database. Each one is a tool call.</td></tr>
-      <tr><td><b>Skill</b></td><td>Instructions loaded when a task matches — a playbook, not a bigger prompt.</td></tr>
-      <tr><td><b>Spec</b></td><td>What must be true when it's done: intent, constraints, acceptance criteria.</td></tr>
-    </tbody>
-  </table>
-  <aside class="notes">Two-minute vocabulary check, aimed at the non-builders in the room. Say plainly: a model is a predictor, not a database; the context window is working memory and it degrades as it fills; the harness is the program you actually use. If the room is all engineers, compress this to "agent = model + tools + loop; harness = tools + rules + checks" and move on.</aside>
-</section>
-
-<section>
-  <p class="kicker">Before we start · how we got here</p>
-  <h2>Four rungs, one ladder</h2>
-  <ol class="ladder stagger">
-    <li><b>Autocomplete</b> — predicts the next line. You run the loop.</li>
-    <li><b>Chat</b> — you paste code in, copy answers out. Still your loop.</li>
-    <li><b>Agent</b> — model + tools + loop. It decides what to read and run; you set the goal and the bounds.</li>
-    <li><b>Harness</b> — the scaffolding around it: instructions, skills, permissions, checks, memory, parallel workers.</li>
-  </ol>
-  <p class="lead" style="margin-top:26px">Vibe coding is rung 3 with no harness. Agentic engineering is rung 3 <b>with</b> one.</p>
-  <aside class="notes">This is the sentence the rest of the talk unpacks. Nothing on rung 4 is a different model — it's the same weights with better scaffolding. Which is why the practices later are all files and checks, not prompts.</aside>
-</section>
-
-<section>
-  <p class="kicker">Before we start · prompting</p>
-  <h2>Zero-shot asks. Few-shot shows.</h2>
-  <div class="shot">
-    <div class="shotcard">
-      <p class="shotlabel">Zero-shot · instructions only</p>
-      <p class="shotline dim type">write a commit message for this diff</p>
-      <p class="shotline bad type d2">Updated the payment stuff and some other fixes</p>
-      <p class="shotcap">Different shape every session. Nothing you can grep, nothing you can enforce.</p>
-    </div>
-    <div class="shotcard ok">
-      <p class="shotlabel">Few-shot · two examples first</p>
-      <p class="shotline ex type">feat(api): add refund endpoint</p>
-      <p class="shotline ex type d2">fix(auth): reject expired token</p>
-      <p class="shotline dim type d3">write a commit message for this diff</p>
-      <p class="shotline out type d4">feat(payments): handle partial refunds</p>
-      <p class="shotcap fade d5">Same shape every session — because you showed the shape instead of naming it.</p>
-    </div>
-  </div>
-  <p class="lead">Same model, same request. Two examples did work three adjectives couldn't.</p>
-  <p class="src">Anthropic · prompt engineering docs · zero-shot, few-shot, examples</p>
-  <aside class="notes">Step back and forward (← then →) to replay the animation, or reload with #/5 in the URL. The point: "concise and conventional" is an adjective; two example commits are a spec. Zero-shot is still right when the task is common and a check catches the rest — summarize this file, explain this stack trace. Few-shot earns its tokens when the format is the requirement: commit messages, migrations, review comments, customer-facing tone. Make one example wrong-but-close, not just two good ones — the near miss is what teaches the boundary. And examples expire: the moment the format is stable, move the examples out of the prompt and into a skill or a template, so nobody retypes them.</aside>
-</section>
-
-<!-- ============ PART 1: SPECTRUM ============ -->
-<section class="divider"><span class="num">1</span><p class="kicker">Part 1</p><h2>The spectrum</h2>
-  <aside class="notes">Start with the definition fight, because most disagreement about "vibe coding" is really disagreement about which point on this line someone means. Ask the room for a show of hands: who has shipped something an agent wrote most of?</aside>
-</section>
-
-<section>
-  <p class="kicker">Definitions</p>
-  <h2>Same tools, very different practice</h2>
-  <svg class="spectrum" viewBox="0 0 1100 260" role="img" aria-label="Spectrum from vibe coding to agentic engineering">
-    <defs><linearGradient id="g" x1="0" x2="1"><stop class="s0" offset="0"/><stop class="s1" offset="1"/></linearGradient></defs>
-    <rect x="30" y="110" width="1040" height="14" rx="7" fill="url(#g)"/>
-    <circle class="dot-l" cx="60" cy="117" r="10"/><circle class="dot-m" cx="550" cy="117" r="10"/><circle class="dot-r" cx="1040" cy="117" r="10"/>
-    <circle class="runner" cx="60" cy="117" r="20" fill="none" stroke-width="3"/>
-    <text x="60" y="70" text-anchor="start" class="t1">Vibe coding</text>
-    <text x="550" y="70" text-anchor="middle" class="t1">AI‑assisted</text>
-    <text x="1040" y="70" text-anchor="end" class="t1">Agentic engineering</text>
-    <text x="60" y="175" class="t2">Accept output, don't read it</text>
-    <text x="60" y="205" class="t2">"Forget the code exists"</text>
-    <text x="550" y="175" text-anchor="middle" class="t2">AI types, you review</text>
-    <text x="550" y="205" text-anchor="middle" class="t2">Chat + autocomplete</text>
-    <text x="1040" y="175" text-anchor="end" class="t2">Specs, checks, guardrails</text>
-    <text x="1040" y="205" text-anchor="end" class="t2">Agents run in loops you designed</text>
-  </svg>
-  <p class="lead">The difference isn't <em>whether</em> you use AI. It's how much <b>structure, verification and judgment</b> surround the output.</p>
-  <p class="src">Karpathy coined "vibe coding" (Feb 2025) and "agentic engineering" (early 2026) · Osmani et al., Google, <i>The New SDLC With Vibe Coding</i> (2026)</p>
-  <aside class="notes">Vibe coding is legitimate for throwaway prototypes and weekend hacks. The failure is using that mode for production. Ask the room: where are you most of the time?</aside>
-</section>
-
-<section>
-  <p class="kicker">The shift</p>
-  <h2>The skill moved</h2>
-  <div class="stagger flow3">
-    <div><span class="yr">2023</span><b>Prompt engineering</b><p>Clever wording</p></div>
-    <div class="arrow">→</div>
-    <div><span class="yr">2025</span><b>Context engineering</b><p>What the model can see</p></div>
-    <div class="arrow">→</div>
-    <div class="hl"><span class="yr">2026</span><b>Harness engineering</b><p>Tools, checks, loops, guardrails</p></div>
-  </div>
-  <blockquote>Agent = Model + Harness</blockquote>
-  <p class="src">Thoughtworks Technology Radar Vol. 33 (Nov 2025) · Osmani, Saboo, Kartakis — Google whitepaper (May 2026)</p>
-  <aside class="notes">Thoughtworks framed 2025 as "from vibe coding to context engineering". Google's whitepaper goes further: the harness (instructions, tools, MCP, sandboxes, sub-agents, hooks, observability) matters more than which model you pick. They cite teams jumping leaderboard positions by changing only the harness. Treat those specific numbers as claims from the paper.</aside>
-</section>
-
-<!-- ============ PART 2: EVIDENCE ============ -->
-<section class="divider"><span class="num">2</span><p class="kicker">Part 2</p><h2>The evidence</h2>
-  <aside class="notes">Two claims. First: it's faster, but the measurement is contested — METR's RCT found experienced devs slower while believing they were faster. Second: it's faster at producing risk too. Both are sourced; sources are on the last slide.</aside>
-</section>
-
-<section>
-  <p class="kicker">Productivity</p>
-  <h2>We are bad at judging our own speed</h2>
-  <svg class="bars" viewBox="0 0 1100 300" role="img" aria-label="METR 2025: developers felt 20% faster but were 19% slower">
-    <line class="axis" x1="570" y1="20" x2="570" y2="250" stroke-width="2"/>
-    <text x="570" y="280" text-anchor="middle" class="t2">0%</text>
-    <text x="10" y="94" dominant-baseline="middle" class="t1">Felt</text>
-    <rect class="grow r" x="570" y="65" width="250" height="50" rx="4"/>
-    <text x="835" y="90" dominant-baseline="middle" class="t1 c lbl">20% faster</text>
-    <text x="10" y="184" dominant-baseline="middle" class="t1">Measured</text>
-    <rect class="grow l" x="332.5" y="155" width="237.5" height="50" rx="4"/>
-    <text x="317.5" y="180" text-anchor="end" dominant-baseline="middle" class="t1 o lbl">19% slower</text>
-  </svg>
-  <p>METR randomized trial, experienced open-source devs, early‑2025 tools.</p>
-  <p class="src">METR, <i>Measuring the Impact of Early‑2025 AI on Experienced OSS Developer Productivity</i> (Jul 2025)</p>
-  <aside class="notes">16 experienced maintainers on their own repos. CI for the slowdown was +2% to +39%. Big lesson is the ~40-point perception gap, not the sign of the number.</aside>
-</section>
-
-<section>
-  <p class="kicker">Productivity, 2026 update</p>
-  <h2>Now probably faster — but nobody can measure it cleanly</h2>
-  <ul class="tight">
-    <li class="fragment rise">METR's follow-up: devs <b>refused to work without AI</b>; 30–50% withheld tasks they didn't want to do by hand</li>
-    <li class="fragment rise">Raw estimates now point to speedup (−18% / −4% time), confidence intervals cross zero</li>
-    <li class="fragment rise">METR's own read: "likely more sped up now", data is "very weak evidence" of how much</li>
-    <li class="fragment rise">Self-reported value: median <b>1.4–2×</b> (METR survey, 349 workers) — self-reports are unreliable</li>
-  </ul>
-  <p class="lead fragment rise">Take‑away: <b>don't trust feelings, measure outcomes</b> — merged, working, maintained code.</p>
-  <p class="src">METR, <i>We are Changing our Developer Productivity Experiment Design</i> (Feb 2026); METR technical worker survey (May 2026)</p>
-  <aside class="notes">Don't quote "19% slower" as current truth, and don't quote "10x" as measured. The honest message is: the measurement broke because AI became indispensable to the participants.</aside>
-</section>
-
-<section>
-  <p class="kicker">Security</p>
-  <h2>"It works" ≠ "it's safe"</h2>
-  <div class="stagger two">
+  <p class="kicker">Definition</p>
+  <h2>What is Agentic Coding?</h2>
+  <p class="sub">Goal-driven, repo-level autonomy vs. line-by-line autocomplete.</p>
+  <div class="stagger two" style="margin-top:20px">
     <div class="card">
-      <b class="big o" data-count="137">137</b>
-      <p>confirmed vulnerabilities across 4 apps built by 4 AI builders from <b>one identical prompt</b></p>
-      <p class="muted">Same 9 weak points in every app. Broken access control was the most severe.</p>
-      <p class="src">Astra Security, Vibe Coding Security Risks Study (2026)</p>
+      <b>Traditional AI Assist</b>
+      <ul class="tight">
+        <li>Predicts the next token or function</li>
+        <li>Operates on a single open file</li>
+        <li>Human drives every step and edit</li>
+      </ul>
     </div>
     <div class="card">
-      <b class="big o" data-count="80" data-suffix="%">80%</b>
-      <p>of 2,191 Supabase-backed Lovable apps ship table names in public JS — only row‑level security protects them</p>
-      <p class="muted">A real secret was exposed in only 4 of 2,802 apps (0.14%). In 3 of the 4, the leaked key belonged to an AI service the app called straight from the browser.</p>
-      <p class="src">Keybrum, scan of 2,802 public apps (Nov 2026)</p>
+      <b>Agentic Coding</b>
+      <ul class="tight">
+        <li>Takes a high-level goal and plans steps</li>
+        <li>Reads/edits across the whole repository</li>
+        <li>Runs tests, linters, and tools to self-correct</li>
+      </ul>
     </div>
   </div>
-  <aside class="notes">Both are vendor studies, flag that. The pattern is consistent: generated apps work, but access control, rate limiting, headers, and enumeration are skipped unless you ask. Fixes: security rules in your context file, RLS on every table, keep keys server-side, verify dependencies (slopsquatting).</aside>
+  <aside class="notes">Agentic coding shifts the unit of work from a line of code to a complete engineering task across the codebase.</aside>
+</section>
+
+<section>
+  <p class="kicker">Evolution</p>
+  <h2>Evolution of AI Coding Tools</h2>
+  <div class="stagger three" style="margin-top:24px">
+    <div class="card">
+      <b>1. Autocomplete</b>
+      <p class="muted">Inline ghost text</p>
+      <ul class="tight">
+        <li>Fast syntax completion</li>
+        <li>Zero repo awareness</li>
+        <li>No execution loop</li>
+      </ul>
+    </div>
+    <div class="card">
+      <b>2. Chat</b>
+      <p class="muted">Copy-paste &amp; Q&amp;A</p>
+      <ul class="tight">
+        <li>Explains &amp; drafts snippets</li>
+        <li>Manual context gathering</li>
+        <li>Human applies &amp; tests</li>
+      </ul>
+    </div>
+    <div class="card">
+      <b>3. Agentic Systems</b>
+      <p class="muted">Autonomous execution</p>
+      <ul class="tight">
+        <li>Multi-file edits &amp; terminal</li>
+        <li>Tool use &amp; MCPs</li>
+        <li>Verify-and-iterate loop</li>
+      </ul>
+    </div>
+  </div>
+  <aside class="notes">Each generation expanded the agent's reach: from tokens, to snippets, to full repository workflows with tool execution.</aside>
+</section>
+
+<!-- ============ 2. AGENTIC VS VIBE CODING ============ -->
+<section>
+  <p class="kicker">The distinction</p>
+  <h2>Agentic Coding vs. "Vibe Coding"</h2>
+  <div class="stagger two" style="margin-top:20px">
+    <div class="card warn">
+      <b>Vibe Coding</b>
+      <ul class="tight">
+        <li><b>Planning:</b> Ad-hoc, prompt-and-pray</li>
+        <li><b>Prompting:</b> Vague, conversational</li>
+        <li><b>Context:</b> Uncurated chat history</li>
+        <li><b>Validation:</b> "Looks good" / manual click</li>
+        <li><b>Scalability:</b> Breaks on complex repos</li>
+      </ul>
+    </div>
+    <div class="card">
+      <b>Agentic Engineering</b>
+      <ul class="tight">
+        <li><b>Planning:</b> Explicit spec before editing</li>
+        <li><b>Prompting:</b> Bounded tasks &amp; constraints</li>
+        <li><b>Context:</b> Curated files, rules &amp; MCPs</li>
+        <li><b>Validation:</b> Automated tests, types &amp; lints</li>
+        <li><b>Scalability:</b> Repeatable across teams</li>
+      </ul>
+    </div>
+  </div>
+  <aside class="notes">Same underlying models, completely different engineering discipline. Structure is what makes it scale.</aside>
+</section>
+
+<!-- ============ 3. THE LOOP & BEST PRACTICES ============ -->
+<section>
+  <p class="kicker">How it works</p>
+  <h2>The Agentic Engineering Loop</h2>
+  <div class="stagger two" style="margin-top:20px">
+    <div class="card">
+      <b>1. Gather Context</b>
+      <p>Read relevant files, git history, docs, and project rules (<code>AGENTS.md</code>).</p>
+    </div>
+    <div class="card">
+      <b>2. Plan</b>
+      <p>Design the approach, identify edge cases, and agree on a spec before touching code.</p>
+    </div>
+    <div class="card">
+      <b>3. Implement</b>
+      <p>Make targeted multi-file edits and run build/terminal commands.</p>
+    </div>
+    <div class="card">
+      <b>4. Verify &amp; Iterate</b>
+      <p>Run tests, linters, and typechecks; fix failures until green.</p>
+    </div>
+  </div>
+  <aside class="notes">The core loop: Gather Context -> Plan -> Implement -> Verify & Iterate. Never skip planning or verification.</aside>
+</section>
+
+<section>
+  <p class="kicker">Playbook</p>
+  <h2>Core Best Practices</h2>
+  <div class="stagger two" style="margin-top:20px">
+    <div class="card">
+      <b>Plan mode first</b>
+      <p>Separate planning from implementation. Review the spec in read-only mode before editing.</p>
+    </div>
+    <div class="card">
+      <b>Deterministic feedback</b>
+      <p>Give agents fast linters, typecheckers, and unit tests so they self-correct without guessing.</p>
+    </div>
+    <div class="card">
+      <b>Context curation &amp; MCPs</b>
+      <p>Keep context lean; use <code>AGENTS.md</code>, skills, and MCP servers for live system access.</p>
+    </div>
+    <div class="card">
+      <b>Git worktree parallelization</b>
+      <p>Run independent agent tasks in isolated <code>git worktree</code> branches without conflicts.</p>
+    </div>
+  </div>
+  <aside class="notes">Four high-leverage habits: Plan mode, deterministic checks, curated context/MCPs, and git worktrees for parallel work.</aside>
+</section>
+
+<section>
+  <p class="kicker">Guardrails</p>
+  <h2>Security &amp; Governance</h2>
+  <div class="stagger two" style="margin-top:20px">
+    <div class="card warn">
+      <b>The risks</b>
+      <ul class="tight">
+        <li>Prompt injection via untrusted files or web data</li>
+        <li>Over-privileged agents running destructive commands</li>
+        <li>Hallucinated packages or insecure defaults</li>
+      </ul>
+    </div>
+    <div class="card">
+      <b>The controls</b>
+      <ul class="tight">
+        <li>Least-privilege sandboxes &amp; approval gates</li>
+        <li>Automated SAST, secret scanning &amp; dependency checks</li>
+        <li>Human review on every merged diff</li>
+      </ul>
+    </div>
+  </div>
+  <aside class="notes">Autonomy requires guardrails: sandboxing, automated security scans, and human ownership of every merged line.</aside>
+</section>
+
+<!-- ============ 4. IMPACT & TAKEAWAY ============ -->
+<section>
+  <p class="kicker">Evidence</p>
+  <h2>Real-World Impact</h2>
+  <div class="stats stagger">
+    <div><b>79%</b><span>faster delivery reported by Rakuten</span></div>
+    <div><b>50%</b><span>faster delivery at Modus Create / Tweag</span></div>
+    <div><b>30%</b><span>fewer engineers needed per project</span></div>
+  </div>
+  <p class="foot">When paired with clear specs, automated checks, and strong engineering review.</p>
+  <aside class="notes">Real-world case studies show significant speedups when teams adopt structured agentic workflows rather than ad-hoc prompting.</aside>
 </section>
 
 <section class="quote">
-  <blockquote class="huge">Generation is solved.<br>Verification, judgment, and direction are the new craft.</blockquote>
-  <p class="src">Osmani, Saboo, Kartakis — Google, <i>The New SDLC With Vibe Coding</i> (2026)</p>
-  <aside class="notes">That line is the talk in one sentence. Generation got cheap; verification, judgment and direction didn't. Pause here — it reframes everything after it, and it's the reason the rest of the deck is about specs, checks and review rather than prompts.</aside>
+  <blockquote class="huge">Shift from typing syntax<br>to designing systems.</blockquote>
+  <p class="sub">Your leverage is engineering judgment: clear specs, tight feedback loops, and rigorous review.</p>
+  <aside class="notes">Key takeaway: the skill moved from typing code to designing systems, curating context, and exercising engineering judgment.</aside>
 </section>
 
-<!-- ============ PART 3: MY HARNESS ============ -->
-<section class="divider"><span class="num">3</span><p class="kicker">Part 3</p><h2>My harness</h2><p class="sub">A real daily setup, warts included</p>
-  <aside class="notes">The concrete part: what actually runs on my machine every day. Four layers — skills, MCP, memory, orchestration. Show, don't sell; each piece earned its place by fixing something that annoyed me twice.</aside>
-</section>
-
-<section>
-  <p class="kicker">Architecture</p>
-  <h2>One brain, many hands</h2>
-  <svg class="arch" viewBox="0 0 1160 470" role="img" aria-label="Harness architecture">
-    <g class="box"><rect x="20" y="190" width="150" height="80" rx="10"/><text x="95" y="225">Me</text><text x="95" y="250" class="s">any device</text></g>
-    <g class="box hl"><rect x="230" y="190" width="200" height="80" rx="10"/><text x="330" y="225">T3 Code</text><text x="330" y="250" class="s">UI over Tailscale</text></g>
-    <g class="box hl"><rect x="490" y="150" width="210" height="160" rx="10"/><text x="595" y="200">Agent harness</text><text x="595" y="232" class="s">OMP (via ACP)</text><text x="595" y="256" class="s">OpenCode</text><text x="595" y="280" class="s">subagents · vibe mode</text></g>
-    <g class="box"><rect x="770" y="190" width="170" height="80" rx="10"/><text x="855" y="225">CLIProxyAPI</text><text x="855" y="250" class="s">model router</text></g>
-    <g class="box"><rect x="990" y="190" width="150" height="80" rx="10"/><text x="1065" y="225">Models</text><text x="1065" y="250" class="s">Claude · GPT · free</text></g>
-    <g class="box alt"><rect x="400" y="20" width="160" height="70" rx="10"/><text x="480" y="52">Skills</text><text x="480" y="75" class="s">playbooks</text></g>
-    <g class="box alt"><rect x="630" y="20" width="160" height="70" rx="10"/><text x="710" y="52">AGENTS.md</text><text x="710" y="75" class="s">always-on rules</text></g>
-    <g class="box alt"><rect x="400" y="380" width="160" height="70" rx="10"/><text x="480" y="412">MCP</text><text x="480" y="435" class="s">Obsidian · DevOps</text></g>
-    <g class="box alt"><rect x="630" y="380" width="160" height="70" rx="10"/><text x="710" y="412">Hindsight</text><text x="710" y="435" class="s">long-term memory</text></g>
-    <g class="ln">
-      <line x1="170" y1="230" x2="230" y2="230"/><line x1="430" y1="230" x2="490" y2="230"/>
-      <line x1="700" y1="230" x2="770" y2="230"/><line x1="940" y1="230" x2="990" y2="230"/>
-      <line x1="510" y1="90" x2="540" y2="150"/><line x1="690" y1="90" x2="650" y2="150"/>
-      <line x1="510" y1="380" x2="540" y2="310"/><line x1="690" y1="380" x2="650" y2="310"/>
-    </g>
-  </svg>
-  <aside class="notes">T3 Code is the UI; runs as a server on one machine, clients pair over Tailscale. OMP plugs in through ACP with zero code (just commandPath + "acp" arg). CLIProxyAPI is a single OpenAI-compatible endpoint fronting many providers. Around the agent: skills (on-demand), AGENTS.md (always-on), MCP servers (real systems), Hindsight (memory across sessions).</aside>
-</section>
-
-<section>
-  <p class="kicker">Model routing</p>
-  <h2>Route by job, not by brand</h2>
-  <table class="roles">
-    <thead><tr><th>Role</th><th>Used for</th><th>Why a separate model</th></tr></thead>
-    <tbody>
-      <tr><td><code>smol</code> / <code>tiny</code></td><td>quick lookups, mechanical edits</td><td>fast and cheap</td></tr>
-      <tr><td><code>plan</code> / <code>slow</code></td><td>architecture, hard reasoning</td><td>depth over speed</td></tr>
-      <tr><td><code>task</code></td><td>implementation subagents</td><td>strong coder, parallel</td></tr>
-      <tr><td><code>reviewer</code></td><td>diff review in fresh context</td><td>different model, different blind spots</td></tr>
-      <tr><td><code>designer</code> / <code>vision</code></td><td>UI work, screenshots</td><td>taste + multimodal</td></tr>
-      <tr><td><code>commit</code></td><td>commit messages</td><td>cheap, frequent</td></tr>
-      <tr><td><code>FREEBIES</code></td><td>bulk / low-stakes</td><td>free tiers</td></tr>
-    </tbody>
-  </table>
-  <p class="foot">18 roles configured in <code>~/.omp/agent/config.yml</code></p>
-  <aside class="notes">Reviewer on a different model family than the writer is deliberate: same model reviewing its own code shares the same blind spots (that's also in the ai-regression-testing skill). Cost lever: the Google paper argues routing is a financial decision.</aside>
-</section>
-
-<section>
-  <p class="kicker">Context layers</p>
-  <h2>Where each kind of knowledge lives</h2>
-  <div class="stagger layers">
-    <div><b>AGENTS.md</b><span>Always loaded</span><p>Commands to verify, gotchas, rules for every task. <em>Keep it short.</em></p></div>
-    <div><b>Skills</b><span>Loaded on match</span><p>Procedures: release, review, repair, grill. Name + description cost almost nothing.</p></div>
-    <div><b>Specs</b><span>Per change</span><p>OpenSpec: what the system must do. Reviewed before code.</p></div>
-    <div><b>Memory</b><span>Recalled</span><p>Decisions, preferences, past incidents — across sessions.</p></div>
-    <div class="hl"><b>Hooks / deny</b><span>Enforced</span><p>Things that must <em>always</em> or <em>never</em> happen.</p></div>
-  </div>
-  <p class="src">Anthropic, <i>Best practices for Claude Code</i> — deterministic vs non-deterministic instructions</p>
-  <aside class="notes">My own docs split (Oct 2026): AGENTS.md = agent behavior only; OpenSpec = behavior/policy changes; README = intro and setup; changelog = releases. Stopped updating AGENTS.md for every small change — it was bloating. Anthropic's rule: if you keep adding IMPORTANT to a line and it's still ignored, it belongs in a hook.</aside>
-</section>
-
-<section>
-  <p class="kicker">Skills</p>
-  <h2>A skill is a playbook, not a bigger prompt</h2>
-  <div class="stagger two">
-<pre class="code"><code class="language-markdown">---
-name: tdd
-description: Test-driven development.
-  Use when the user wants to build
-  features or fix bugs test-first,
-  mentions "red-green-refactor"...
----
-1. Write a failing test that shows
-   the bug or the new behavior.
-2. Run it. Confirm it fails for
-   the right reason.
-3. Smallest change to pass.
-4. Refactor with tests green.</code></pre>
-    <div>
-      <ul class="tight">
-        <li>Plain markdown in a folder: <code>skills/&lt;name&gt;/SKILL.md</code></li>
-        <li>Only the <b>description</b> is always in context — body loads when the task matches</li>
-        <li>Can ship scripts, templates, references</li>
-        <li>Works across harnesses (OpenCode, Antigravity, Claude Code, OMP, Codex)</li>
-      </ul>
-    </div>
-  </div>
-  <aside class="notes">Progressive disclosure: metadata at startup, instructions on match, references on demand. This is why skills scale where a giant AGENTS.md doesn't. High-value categories: thinking (grill-me), quality (tdd, code-review, security-review), workflow (git-commit, pr), and domain skills that capture company knowledge no model has.</aside>
-</section>
-
-<section>
-  <p class="kicker">Story · Oct 2026</p>
-  <h2>Turning a recurring fix into a skill</h2>
-  <div class="stagger steps">
-    <div><b>1</b><p>Same directory data repair kept coming up: duplicate record codes, missing entries, wrong team mapping</p></div>
-    <div><b>2</b><p>Each time, re-explaining the rules to the agent</p></div>
-    <div><b>3</b><p>Captured once as <code>org-routing-repair</code></p></div>
-    <div class="hl"><b>4</b><p>Defaults to <b>read-only + dry-run</b>; writes need explicit authorization</p></div>
-  </div>
-  <p class="lead fragment rise">If you've corrected the agent twice on the same thing, write it down.</p>
-  <aside class="notes">Safety contract mirrors maintenance scripts: --dry-run default, explicit --env, bounded --ids targeting, rich preview, audit trail. The skill encodes the judgment, not just the steps.</aside>
-</section>
-
-<section>
-  <p class="kicker">MCP</p>
-  <h2>MCP gives agents hands on real systems</h2>
-  <div class="stagger mcp">
-    <div><b>Obsidian</b><p>Read, search, and save notes to my vault</p></div>
-    <div><b>DevOps</b><p>Cloudflare tunnels: list, expose, remove hostnames</p></div>
-    <div><b>Hindsight</b><p>Long-term memory: retain / recall / reflect</p></div>
-    <div><b>Context7</b><p>Current library docs instead of stale training data</p></div>
-    <div><b>Beads</b><p>Issue tracking built for agents</p></div>
-    <div><b>TickTick</b><p>Personal tasks</p></div>
-  </div>
-  <p class="lead">This deck went live with one tool call:<br><code>cloudflare_hostname_expose("slides.example.com", 4791, "edge-tunnel")</code></p>
-  <aside class="notes">The DevOps MCP runs as an HTTP server on a small Linux VPS (rmcp, the Rust MCP SDK). It exposes four Cloudflare tools: list tunnels, list connectors, expose a hostname, remove a hostname. The tool names are specific (cloudflare_hostname_expose, not "expose"), and that matters because the agent picks tools by name and description. Cost: every connected MCP puts its tool descriptions into context even when you don't use them, so disable the ones you don't need.</aside>
-</section>
-
-<section>
-  <p class="kicker">Memory</p>
-  <h2>Sessions forget. Memory shouldn't.</h2>
-  <div class="stagger two">
-    <div>
-      <ul class="tight">
-        <li>Self-hosted <b>Hindsight</b> behind a tunnel</li>
-        <li><b>autoRecall</b>: relevant facts injected each session</li>
-        <li><b>autoRetain</b>: decisions and lessons saved automatically</li>
-        <li>~8,100 facts in the bank (Nov 2026)</li>
-      </ul>
-    </div>
-    <div class="card warn">
-      <b>Caveat: provenance</b>
-      <p>Memory is a recollection, not truth. It goes stale. Agents must re-check it against the repo before acting on it.</p>
-    </div>
-  </div>
-  <aside class="notes">Example from this talk: the agent knew my vault path, my tunnel setup, and my past incidents from memory before reading a single file. But memory also had stale facts (older model roles); the current config file won. Fact count is from Nov 15 — historical.</aside>
-</section>
-
-<section>
-  <p class="kicker">Orchestration</p>
-  <h2>Escalate only when the task needs it</h2>
-  <ol class="ladder stagger">
-    <li><b>Normal</b> — one agent, direct edits. Most work.</li>
-    <li><b>Plan mode</b> — design before code for risky / multi-file changes</li>
-    <li><b>Task subagent</b> — one isolated job in a fresh context</li>
-    <li><b>Vibe mode</b> — director + persistent parallel workers</li>
-    <li><b>Goal mode</b> — autonomous objective with a budget</li>
-  </ol>
-  <p class="lead" style="margin-top:20px">Three agents in one folder isn't parallelism — assign one owner per file and budget the review queue.</p>
-  <p class="src">From my notes: <i>OMP Features and Vibe Mode</i></p>
-  <aside class="notes">Rule of thumb: one isolated assignment = task; several persistent workers = vibe. Don't use vibe for a one-file change or tightly coupled sequential work. Every worker re-reads its own context so token spend multiplies, and review stays serial.</aside>
-</section>
-
-<section>
-  <p class="kicker">Orchestration pattern</p>
-  <h2>Decompose → Fan out → Synthesize → Format</h2>
-  <svg class="fan" viewBox="0 0 1100 330" role="img" aria-label="Director delegates to four specialists in parallel">
-    <g class="box hl"><rect x="20" y="125" width="190" height="80" rx="10"/><text x="115" y="160">Director</text><text x="115" y="185" class="s">decompose</text></g>
-    <g class="box"><rect x="330" y="10" width="200" height="60" rx="10"/><text x="430" y="47">Coder</text></g>
-    <g class="box"><rect x="330" y="95" width="200" height="60" rx="10"/><text x="430" y="132">Researcher</text></g>
-    <g class="box"><rect x="330" y="180" width="200" height="60" rx="10"/><text x="430" y="217">Observer (vision)</text></g>
-    <g class="box"><rect x="330" y="265" width="200" height="60" rx="10"/><text x="430" y="302">Reviewer</text></g>
-    <g class="box hl"><rect x="650" y="125" width="190" height="80" rx="10"/><text x="745" y="160">Director</text><text x="745" y="185" class="s">synthesize</text></g>
-    <g class="box"><rect x="900" y="125" width="180" height="80" rx="10"/><text x="990" y="160">Clerk</text><text x="990" y="185" class="s">format</text></g>
-    <g class="ln">
-      <line x1="210" y1="165" x2="330" y2="40"/><line x1="210" y1="165" x2="330" y2="125"/><line x1="210" y1="165" x2="330" y2="210"/><line x1="210" y1="165" x2="330" y2="295"/>
-      <line x1="530" y1="40" x2="650" y2="165"/><line x1="530" y1="125" x2="650" y2="165"/><line x1="530" y1="210" x2="650" y2="165"/><line x1="530" y1="295" x2="650" y2="165"/>
-      <line x1="840" y1="165" x2="900" y2="165"/>
-    </g>
-  </svg>
-  <p class="foot">Each specialist gets a fresh context and only the slice it needs. Only the compressed result returns. You'll build a small version of this in Part 5.</p>
-  <aside class="notes">My OpenCode experiment: 5 free models as a team, each routed to its strength. Same pattern built this talk: a memory-mining worker ran in parallel while I set up the tunnel. Benefit is clean context, not just speed — the main agent doesn't get polluted with every file the worker read.</aside>
-</section>
-
-<!-- ============ INCIDENTS ============ -->
-<section class="divider"><span class="num">!</span><p class="kicker">Interlude</p><h2>Things that went wrong</h2>
-  <aside class="notes">Four incidents. These aren't hypothetical — each cost real hours. Two are drift and overreach, two are confident wrongness. The failure modes are predictable, which is why Part 4 is mostly countermeasures.</aside>
-</section>
-
-<section>
-  <p class="kicker">Incident · Nov 10 2026</p>
-  <h2>Agent B wiped Agent A's work</h2>
-  <div class="stagger steps">
-    <div><b>1</b><p>Agent A finished hours of UI work in one file — uncommitted, unstaged</p></div>
-    <div><b>2</b><p>Agent B saw a build error in that file and ran <code>git checkout -- File.tsx</code></p></div>
-    <div class="bad"><b>3</b><p>Everything reverted to the last commit</p></div>
-  </div>
-  <div class="two fixes">
-    <div><b>Fix 1 — checkpoint</b><p><code>git add -u</code> after each verified task: the index becomes a save point</p></div>
-    <div><b>Fix 2 — rule</b><p>AGENTS.md: never <code>checkout / restore / reset / stash / clean</code>; undo your own edits only</p></div>
-  </div>
-  <aside class="notes">File: AccountPanel.tsx. Bigger lesson: parallel agents multiply your throughput and your blast radius. Response at the time: shared-worktree rules against destructive git, scoped edits, targeted staging. Stronger isolation: a separate git worktree per agent (what I now do for multi-branch feature work).</aside>
-</section>
-
-<section>
-  <p class="kicker">Isolation · the stronger fix</p>
-  <h2>Worktrees: one repo, many folders</h2>
-  <div class="stagger flow3">
-    <div><b>git worktree add</b><p><code>../proj-a -b feat-a</code></p></div>
-    <div class="arrow">→</div>
-    <div><b>Agent works there</b><p>own branch, own files, own dirty state</p></div>
-    <div class="arrow">→</div>
-    <div class="hl"><b>Review, then merge</b><p><code>worktree remove</code> when done</p></div>
-  </div>
-  <ul class="tight">
-    <li>Separate ports and a separate database per worktree — two agents on one dev server fight</li>
-    <li>Never two agents in one folder; that's how uncommitted work gets wiped</li>
-    <li>Commit inside the worktree, then merge or open a PR — the review gate stays yours</li>
-  </ul>
-  <p class="lead" style="margin-top:24px">Parallel speed is real. A shared working tree is where it stops being worth it.</p>
-  <p class="src">git-worktree docs · incident of Nov 10 2026</p>
-  <aside class="notes">This is the durable version of the checkpoint rule: instead of teaching agents to be careful with git, give each one its own checkout. I run feature work this way now — worktree per task, branch per worktree, database per worktree. Cleanup is part of the job: stale worktrees and their databases pile up fast.</aside>
-</section>
-
-<section>
-  <p class="kicker">Incidents · Oct–Nov 2026</p>
-  <h2>Drift and confident wrongness</h2>
-  <div class="stagger two">
-    <div class="card warn">
-      <b>Solved a more interesting problem</b>
-      <p>Goal: share one MCP config. The agent drifted into forking the harness.</p>
-      <p class="muted">Actual fix: a 3-file plugin on the public API + 4 offline tests.</p>
-    </div>
-    <div class="card">
-      <b>Confidently wrong, twice</b>
-      <p>Case-sensitive grep for <code>omp</code> missed <code>isOmp</code> ("not supported"). Blamed MCP config when firewall ports were blocked.</p>
-      <p class="muted">Fix: demand file, line, and command output.</p>
-    </div>
-  </div>
-  <p class="lead fragment rise">Keep restating the goal. Ask for <b>evidence</b>, not conclusions.</p>
-  <aside class="notes">Two predictable failure modes. First, scope creep: nothing crashed, the agent just kept finding more interesting subproblems until bounded to 3 files and offline tests. Second, confident wrongness: a narrow search or wrong layer turns into an authoritative false conclusion. Always ask for the exact command and output.</aside>
-</section>
-
-<!-- ============ PART 4: PRACTICES ============ -->
-<section class="divider"><span class="num">4</span><p class="kicker">Part 4</p><h2>The practices</h2><p class="sub">What to copy on Monday</p>
-  <aside class="notes">From here on, everything is copyable: files, prompts, checks. Roughly fifteen minutes, then hands-on. If they remember one thing, it should be spec-before-prompt.</aside>
-</section>
-
-<section>
-  <p class="kicker">Practice 1</p>
-  <h2>Spec before you prompt</h2>
-  <div class="stagger flow3">
-    <div><b>Interview</b><p>"Interview me until you could write the spec"</p></div>
-    <div class="arrow">→</div>
-    <div><b>SPEC.md</b><p>Intent · constraints · acceptance criteria</p></div>
-    <div class="arrow">→</div>
-    <div class="hl"><b>Fresh session</b><p>Build from the spec with clean context</p></div>
-  </div>
-  <ul class="tight">
-    <li>Make architecture decisions explicitly — or the AI picks demo defaults</li>
-    <li>Match ceremony to stakes: heavy specs for money/access rules, none for a typo</li>
-  </ul>
-  <p class="src">Anthropic Claude Code best practices · Mistral, <i>How to Vibe Code</i> (Apr 2026) · Böckeler, <i>Understanding SDD</i> (martinfowler.com, Oct 2025)</p>
-  <aside class="notes">Real example: OpenSpec review on a payout approval flow caught contradictory reviewer roles and a missing hold-balance check BEFORE code. Counter-example from Fowler's article: Kiro turned a small bug into 4 user stories and 16 acceptance criteria. Spec tools are a sledgehammer for nuts.</aside>
-</section>
-
-<section>
-  <p class="kicker">Practice 1 · continued</p>
-  <h2>A change is a folder, not a chat</h2>
-  <div class="stagger flow3">
-    <div><b>proposal.md</b><p>What changes, and why now</p></div>
-    <div class="arrow">→</div>
-    <div><b>design.md + specs/</b><p>How, plus the requirement deltas</p></div>
-    <div class="arrow">→</div>
-    <div class="hl"><b>tasks.md</b><p>Ticked off as the agent works</p></div>
-  </div>
-  <ul class="tight">
-    <li>OpenSpec lives in the repo: <code>openspec/changes/&lt;name&gt;/</code> beside the specs it edits</li>
-    <li><code>openspec validate</code> fails on malformed requirements — the spec is <b>checked</b>, not admired</li>
-    <li>Review the requirement delta, not the 600-line diff; then <code>openspec archive</code> folds it into the main specs</li>
-  </ul>
-  <p class="lead fragment rise">Words are cheaper to review than code. Review the change while it's still words.</p>
-  <p class="src">OpenSpec workflow · Böckeler, <i>Understanding Spec-Driven Development</i> (martinfowler.com, Oct 2025)</p>
-  <aside class="notes">Loop: <code>openspec new change add-x</code> scaffolds, <code>status</code> says which artifacts are ready, the agent fills them in order, you approve or reject the delta, implementation follows. The payout-approval example earlier is exactly this. Keep ceremony proportional: a typo fix does not get a proposal, a change to who can approve a payout does.</aside>
-</section>
-
-<section>
-  <p class="kicker">Practice 2</p>
-  <h2>Only tell it what it can't see</h2>
-  <div class="stagger two">
-    <div>
-      <p><b>Before writing a line in AGENTS.md, ask:</b></p>
-      <ol class="tight">
-        <li>Could it find this by reading the code?</li>
-        <li>Would it actually go look?</li>
-      </ol>
-      <p>Both yes → leave it out.</p>
-    </div>
-    <div>
-      <p><b>What belongs:</b></p>
-      <ul class="tight">
-        <li>Exact test / typecheck / lint commands</li>
-        <li>Misleading code ("don't copy legacy/")</li>
-        <li>Decisions made in meetings</li>
-        <li>Anything corrected twice</li>
-      </ul>
-    </div>
-  </div>
-  <p class="lead">Fresh session per task. Carry forward the spec, not the transcript.</p>
-  <p class="src">Anthropic, <i>Best practices for Claude Code</i></p>
-  <aside class="notes">One study cited by Simmering found LLM-generated AGENTS.md files slightly hurt performance and raised token use ~20% — human taste should be written by humans. Watch for context rot: "You're absolutely right" is a smell; start fresh.</aside>
-</section>
-
-<section>
-  <p class="kicker">Practice 3</p>
-  <h2>Give it a check, let the suite review</h2>
-  <div class="loop" style="margin:10px 0 18px">
-    <div>Plan</div><span>→</span><div>Execute</div><span>→</span><div class="hl">Verify</div><span>↺</span>
-  </div>
-  <ul class="tight">
-    <li>Review the <b>spec</b> and the <b>tests</b>; forbid editing <code>tests/</code> while making them pass</li>
-    <li>Ask for <b>evidence</b> (command + pasted output), never "all tests pass"</li>
-    <li>Small atomic steps: AI does the first 80% fast, the last 20% needs you</li>
-  </ul>
-  <pre class="code" style="margin-top:14px"><code>Implement @SPEC.md test-first. Do not edit anything under test/.
-Run bun test. Paste the failing output, then keep going until it passes.</code></pre>
-  <p class="lead fragment rise" style="margin-top:14px !important">Green tests you never read are a claim. Green tests you <b>verified the assertions for</b> are a verifier.</p>
-  <p class="src">Anthropic Claude Code best practices · Google New SDLC whitepaper ("the 80% problem")</p>
-  <aside class="notes">Without a check, you become the test suite. Write tests from acceptance criteria, confirm they fail first, then forbid editing tests in the same step so the agent can't weaken assertions to reach green. Also check what your linter actually catches — formatting-only linters miss unused code and floating promises.</aside>
-</section>
-
-<section>
-  <p class="kicker">Practice 3 · continued</p>
-  <h2>The verification ladder</h2>
-  <table class="roles">
-    <thead><tr><th>Check</th><th>Catches</th><th>Cost</th></tr></thead>
-    <tbody>
-      <tr><td>Typecheck · lint</td><td>Wrong shapes, dead code, <code>as any</code> escapes</td><td>seconds</td></tr>
-      <tr><td>Unit tests</td><td>Logic you thought about</td><td>seconds</td></tr>
-      <tr><td>Property tests</td><td>Edges you didn't enumerate</td><td>seconds–minutes</td></tr>
-      <tr><td>Contract · integration</td><td>Wrong API, schema or DB assumptions</td><td>minutes</td></tr>
-      <tr><td>Mutation sample</td><td>Tests that assert nothing</td><td>nightly</td></tr>
-      <tr><td>E2E · smoke</td><td>The path users actually take</td><td>minutes</td></tr>
-      <tr><td>Secrets · dependency scan</td><td>Leaked keys, known CVEs</td><td>seconds</td></tr>
-      <tr><td><b>Human: spec + diff</b></td><td>Building the wrong thing, well</td><td>your attention</td></tr>
-    </tbody>
-  </table>
-  <p class="lead">Cheap checks every step, expensive ones before merge. "Done" means the output is pasted.</p>
-  <aside class="notes">Pick by blast radius, not by fashion: a script needs typecheck and one test; anything touching money, access or data climbs to contract and mutation checks. The bottom row never automates away — tests prove the code does what the tests say, not that the tests describe what you wanted.</aside>
-</section>
-
-<section>
-  <p class="kicker">Practice 4</p>
-  <h2>Enforce what can't have exceptions</h2>
-  <table class="roles">
-    <thead><tr><th></th><th>Advice (model decides)</th><th>Enforcement (harness decides)</th></tr></thead>
-    <tbody>
-      <tr><td>What to do</td><td>Prompt, AGENTS.md, skills</td><td>Hooks</td></tr>
-      <tr><td>What it can touch</td><td>"please don't"</td><td>Deny rules, sandbox</td></tr>
-      <tr><td>When it's done</td><td>"run the tests"</td><td>Stop hook, CI</td></tr>
-      <tr><td>Last word</td><td>Agent's summary</td><td>Branch protection, human merge</td></tr>
-    </tbody>
-  </table>
-  <p class="lead">My version: a <b>no-mistakes</b> gate runs review, tests, lint and CI in a throwaway worktree before anything reaches the real remote.</p>
-  <p class="src">Anthropic, <i>Best practices for Claude Code</i></p>
-  <aside class="notes">If you keep adding IMPORTANT to a rule and it's still ignored, it belongs in a hook. Conversely: hooks for mere preferences should be deleted. no-mistakes proposes mechanical fixes itself and escalates anything that changes intent to me.</aside>
-</section>
-
-<section>
-  <p class="kicker">Practice 5 · AI slop</p>
-  <h2>Slop is the model's default, not a bug</h2>
-  <div class="two" style="grid-template-columns:1.25fr 1fr">
-<div class="slop" id="slop"><span class="x">// Get the user by id</span><span>export async function getUser(id: string) {</span><span class="x">  try {</span><span class="x">    if (!id) return null;            <i class="slop-tag">id is already validated</i></span><span>    const user = await db.user.find(id)<b class="x" style="display:inline;font-weight:400"> as any</b>;</span><span class="x">    // Return the user</span><span>    return user;</span><span class="x">  } catch (error) {</span><span class="x">    console.error("Error:", error);</span><span class="x">    return null;                     <i class="slop-tag">swallows real errors</i></span><span class="x">  }</span><span>}</span></div>
-    <div>
-      <p><b>Code slop</b>: comments that repeat the code, try/catch around code that can't fail, <code>as any</code>, one-use helpers, features nobody asked for.</p>
-      <p><b>UI slop</b>: Inter, purple gradient on white, the same card grid every time.</p>
-      <p class="muted">Anthropic calls the cause <i>distributional convergence</i>: with no direction, the model picks the safest, most common choice.</p>
-    </div>
-  </div>
-  <span class="fragment" data-cut="slop"></span>
-  <p class="src">Anthropic, <i>Improving frontend design through Skills</i> (Nov 2025) · Cursor &amp; pro-workflow <code>/deslop</code> commands</p>
-  <aside class="notes">Press → to strike through the slop lines. What's left is 4 lines that do the same thing, and real errors now propagate. Slop isn't "wrong code": it passes tests. That's why it accumulates. Each piece is harmless, together they make code nobody wants to own.</aside>
-</section>
-
-<section>
-  <p class="kicker">Practice 5 · AI slop</p>
-  <h2>Prevent it, sweep it, gate it</h2>
-  <div class="stagger flow3">
-    <div><span class="yr">before</span><b>Prevent</b><p>Name the defaults to avoid in AGENTS.md or a skill: "no comments that restate code", "avoid Inter, use…". Models are very steerable once told.</p></div>
-    <div class="arrow">→</div>
-    <div class="hl"><span class="yr">after</span><b>Sweep</b><p><code>/deslop</code> after an AI-heavy session: diff against base, delete slop, keep behavior, rerun tests.</p></div>
-    <div class="arrow">→</div>
-    <div><span class="yr">merge</span><b>Gate</b><p>Lint that checks more than formatting: unused code, floating promises, <code>any</code>. Plus a reviewer in a fresh context.</p></div>
-  </div>
-  <p class="lead fragment rise">This deck's first draft used Inter. After reading Anthropic's slop list I swapped it for Fraunces + IBM Plex. One line in the brief would have prevented it.</p>
-  <aside class="notes">Deslop rules that matter most: prefer deleting over adding, minimal edits, never change behavior, rerun tests, 1–3 sentence report. The kit ships a /deslop command for OpenCode. Gate: one of my repos only linted formatting, so unused code and floating promises got through agent work.</aside>
-</section>
-
-<section>
-  <p class="kicker">Practice 6</p>
-  <h2>You own every line you merge</h2>
-  <blockquote>"Don't commit code you can't explain to someone else."</blockquote>
-  <ul class="tight">
-    <li>Review in a <b>fresh context</b> — a reviewer that didn't see the reasoning isn't swayed by it</li>
-    <li>Review against the spec, and say <b>"skip style"</b> — a reviewer told to find problems always finds some</li>
-    <li>Use a different model family to review than to write</li>
-    <li>Beware <b>cognitive debt</b>: output goes up, understanding goes down</li>
-  </ul>
-  <p class="src">Mistral, <i>How to Vibe Code</i> · Anthropic best practices · Simmering, <i>From Vibe Coding to Agentic Engineering</i></p>
-  <aside class="notes">Simon Willison: "Your job is to deliver code you have proven to work." OSS maintainers are pushing back on unreviewed AI PRs. Anti-pattern "reverse centaur": you become the agent's QA department.</aside>
-</section>
-
-<section>
-  <p class="kicker">Practice 7 · brownfield</p>
-  <h2>Most Mondays aren't greenfield</h2>
-  <div class="stagger steps">
-    <div><b>1 · Lock behavior</b><p>Write characterization tests around the existing code before changing a line</p></div>
-    <div><b>2 · Anchor style</b><p>Point at one good file: "match the pattern in <code>src/orders.ts</code>"</p></div>
-    <div class="hl"><b>3 · Bound scope</b><p>Name the exact module to touch — forbid drive-by refactors next door</p></div>
-  </div>
-  <p class="lead fragment rise">Greenfield demos are easy. Legacy repos reward tight fences and a working reference file.</p>
-  <p class="src">Thoughtworks Tech Radar Vol. 33 ("anchor to a reference app") · Anthropic Claude Code best practices</p>
-  <aside class="notes">Most people go back to a five-year-old repo on Monday, not a blank folder. Without a reference file and a fence, an agent will invent a third pattern in the same codebase or "clean up" three unrelated modules. Lock current behavior with a test, hand it one file to mirror, and constrain the blast radius.</aside>
-</section>
-
-<section>
-  <p class="kicker">Practice 8 · recovery</p>
-  <h2>The two-strike rule</h2>
-  <div class="stagger flow3">
-    <div><span class="yr">strike 1</span><b>Steer once</b><p>Paste the exact error and stack trace. Let it fix the root cause.</p></div>
-    <div class="arrow">→</div>
-    <div><span class="yr">strike 2</span><b>Stop arguing</b><p>Same failure twice means the context is poisoned or the premise is wrong.</p></div>
-    <div class="arrow">→</div>
-    <div class="hl"><span class="yr">reset</span><b>Revert &amp; narrow</b><p><code>/undo</code> or checkpoint, read the error yourself, restart in a fresh session.</p></div>
-  </div>
-  <p class="lead fragment rise">Never spend 20 minutes coaching an agent out of a hole you could inspect in 2.</p>
-  <p class="src">Simmering, <i>From Vibe Coding to Agentic Engineering</i> (endless error loop · reverse centaur)</p>
-  <aside class="notes">This is the practical cure for the "endless error loop" and "reverse centaur" anti-patterns. Once an agent starts saying "You're absolutely right" and patching around its own patch, continuing the chat burns tokens and degrades quality. Two strikes: revert, diagnose, fresh session.</aside>
-</section>
-
-<section>
-  <p class="kicker">Practice 9 · security &amp; data</p>
-  <h2>Security and privacy aren't a vibe</h2>
-  <div class="check">
-    <div class="fragment">Access control / RLS on <b>every</b> table</div>
-    <div class="fragment">API keys server-side only — no <code>VITE_</code> / <code>NEXT_PUBLIC_</code> secrets</div>
-    <div class="fragment">Rate-limit login; same response for real and fake accounts</div>
-    <div class="fragment">Security headers (CSP) and locked-down CORS</div>
-    <div class="fragment">Verify every dependency exists (slopsquatting)</div>
-    <div class="fragment">Security rules written into your context file</div>
-  </div>
-  <div class="privacy-strip stagger">
-    <div><b>Know the tier</b><p>Work code belongs on zero-data-retention plans, never free models that train on prompts.</p></div>
-    <div><b>Zero secrets / PII</b><p>Never paste <code>.env</code> values, tokens, or customer records into prompts or fixtures.</p></div>
-    <div><b>Gate MCP access</b><p>Check org policy before wiring MCP servers to internal DBs or dashboards.</p></div>
-  </div>
-  <p class="src">Astra Security study · Keybrum (Nov 2026) · Mistral, <i>How to Vibe Code</i></p>
-  <aside class="notes">Two halves: securing what the agent writes (top 6 items) and protecting what you send to the model (bottom 3). Slopsquatting: models invent package names that sound real and attackers register them. Astra ships a free 10-minute self-test. And before pasting company code into any free tier, check whether prompts are retained for training.</aside>
-</section>
-
-<section>
-  <p class="kicker">When to vibe</p>
-  <h2>Pick the mode by stakes and lifespan</h2>
-  <div class="matrix">
-    <div class="ax y">Stakes →</div>
-    <div class="q q1"><b>AI-assisted</b><p>Low lifespan, high stakes: demo for a client. Review everything.</p></div>
-    <div class="q q2 hl"><b>Agentic engineering</b><p>Production, money, access, data. Spec, checks, guardrails.</p></div>
-    <div class="q q3 good"><b>Vibe freely</b><p>Prototypes, scripts, spikes, learning.</p></div>
-    <div class="q q4"><b>Vibe, then harden</b><p>Internal tool that stuck around. Add tests before it grows.</p></div>
-    <div class="ax x">Lifespan →</div>
-  </div>
-  <aside class="notes">One rule: match the mode to stakes and lifespan. Most workplace disagreements are someone using top-left methods on bottom-right work, or the reverse. Ask where the project sits before arguing about tools.</aside>
-</section>
-
-<section>
-  <p class="kicker">Take-home</p>
-  <h2>Starter kit for Monday</h2>
-  <ol class="kit stagger">
-    <li>A <b>short AGENTS.md</b>: verify commands + gotchas, nothing the code already says</li>
-    <li>One <b>check</b> the agent can run, and ask it for the output</li>
-    <li><b>Spec first</b> — a SPEC.md, or an <b>OpenSpec change</b> once rules are involved</li>
-    <li>One <b>skill</b> for the thing you've explained twice</li>
-    <li><b>Fresh context</b> per task, for review, and after <b>two strikes</b></li>
-    <li><b>/deslop</b> after AI-heavy sessions; <b>worktrees</b> for parallel agents</li>
-    <li><b>Security &amp; data rules</b> before anything leaves your laptop or goes public</li>
-  </ol>
-  <aside class="notes">If they take one slide, it's this one. Start with items 1, 2 and 6 — an AGENTS.md holding verify commands and gotchas, one check the agent runs, and /deslop after heavy sessions. The rest can wait until the project earns it.</aside>
-</section>
 
 <!-- ============ PART 5: HANDS-ON ============ -->
-<section class="divider"><span class="num">5</span><p class="kicker">Part 5 · hands-on</p><h2>Try it yourself</h2><p class="sub">OpenCode or Google Antigravity — free models, and every practice from Part 4 is a file you drop into a repo.</p>
-  <aside class="notes">Hands-on: nine steps, one tiny project, free models. Everyone can follow in OpenCode (terminal) or Google Antigravity (IDE / App / agy CLI) using the exact same kit files. The point isn't the URL shortener — it's driving the whole loop: plan, spec, implement, verify, deslop, review, security check.</aside>
+<section class="divider"><span class="num">5</span><p class="kicker">Part 5 - hands-on</p><h2>Try it yourself</h2><p class="sub">OpenCode or Google Antigravity -  free models, and every practice from Part 4 is a file you drop into a repo.</p>
+  <aside class="notes">Hands-on: nine steps, one tiny project, free models. Everyone can follow in OpenCode (terminal) or Google Antigravity (IDE / App / agy CLI) using the exact same kit files. The point isn't the URL shortener -  it's driving the whole loop: plan, spec, implement, verify, deslop, review, security check.</aside>
 </section>
 
 <section>
-  <p class="kicker">Option A · OpenCode (terminal)</p>
+  <p class="kicker">Option A - OpenCode (terminal)</p>
   <h2>Zero signup, one binary, built-in free models</h2>
   <div class="stagger two">
     <div>
@@ -728,18 +258,18 @@ Run bun test. Paste the failing output, then keep going until it passes.</code><
       <p class="muted">Use the demo repo. Not company code, not secrets.</p>
     </div>
   </div>
-  <p class="src">opencode.ai/docs (free models) · <code>opencode models</code>, Dec 2026</p>
+  <p class="src">opencode.ai/docs (free models) - <code>opencode models</code>, Dec 2026</p>
   <aside class="notes">The free list on the slide is live today; it will change over time. That's the point of /models: don't hard-code. Free stealth models trade your prompts for access: fine for a toy repo, not for work code.</aside>
 </section>
 
 <section>
-  <p class="kicker">Option B · Google Antigravity (IDE · App · CLI)</p>
+  <p class="kicker">Option B - Google Antigravity (IDE - App - CLI)</p>
   <h2>Prefer a visual IDE? Same kit, free tier</h2>
   <div class="stagger two">
     <div>
       <ul class="tight">
         <li>Full AI-first IDE / desktop app plus the <code>agy</code> terminal CLI (<code>antigravity.google/download</code>).</li>
-        <li><b>Free tier</b> with a personal Google account — generous free Gemini model quotas out of the box.</li>
+        <li><b>Free tier</b> with a personal Google account -  generous free Gemini model quotas out of the box.</li>
         <li>Built-in <code>/plan</code>, <code>/grill-me</code>, inline visual diffs, terminal verification, and subagents.</li>
         <li>Auto-discovers the <b>same</b> <code>AGENTS.md</code> and <code>.agents/skills/*/SKILL.md</code> from the kit.</li>
       </ul>
@@ -749,90 +279,90 @@ Run bun test. Paste the failing output, then keep going until it passes.</code><
       <p>1. Open the extracted <code>vibe-demo</code> folder in Antigravity (or run <code>agy</code>).</p>
       <p>2. Start with <code>/grill-me</code> or <b>Planning mode</b> to write <code>SPEC.md</code>.</p>
       <p>3. Run the kit's portable <code>deslop</code> and <code>security-check</code> skills.</p>
-      <p class="muted">Check Terms &amp; Data Use on personal accounts — keep demo work off company secrets.</p>
+      <p class="muted">Check Terms &amp; Data Use on personal accounts -  keep demo work off company secrets.</p>
     </div>
   </div>
-  <p class="src">antigravity.google/docs · getting started, rules, skills, CLI</p>
-  <aside class="notes">Great alternative for teammates who prefer a VS Code-style visual diff viewer or desktop app over a terminal TUI. Because the kit puts skills in .agents/skills/ and rules in AGENTS.md, both OpenCode and Antigravity pick them up with zero rewrite — proving the "same ideas, different harness" point live.</aside>
+  <p class="src">antigravity.google/docs - getting started, rules, skills, CLI</p>
+  <aside class="notes">Great alternative for teammates who prefer a VS Code-style visual diff viewer or desktop app over a terminal TUI. Because the kit puts skills in .agents/skills/ and rules in AGENTS.md, both OpenCode and Antigravity pick them up with zero rewrite -  proving the "same ideas, different harness" point live.</aside>
 </section>
 
 <section>
   <p class="kicker">Map</p>
   <h2>Every practice is a portable file</h2>
   <table class="roles map stagger">
-    <thead><tr><th>You learned</th><th>Harness feature</th><th>Where (OpenCode · Antigravity)</th></tr></thead>
+    <thead><tr><th>You learned</th><th>Harness feature</th><th>Where (OpenCode - Antigravity)</th></tr></thead>
     <tbody>
       <tr><td>Only tell it what it can't see</td><td>Instructions</td><td><code>AGENTS.md</code> (both)</td></tr>
-      <tr><td>Spec before you prompt</td><td>Read-only plan / interview</td><td><code>Shift+Tab</code> plan · <code>/plan</code> &amp; <code>/grill-me</code></td></tr>
-      <tr><td>Fresh context per task</td><td>Sessions</td><td><code>/new</code> · new conversation</td></tr>
-      <tr><td>Give it a check to run</td><td>Shell check, file refs</td><td><code>!bun test</code> · <code>@SPEC.md</code></td></tr>
-      <tr><td>Eliminate AI slop</td><td>Command / skill</td><td><code>/deslop</code> · <code>.agents/skills/deslop/SKILL.md</code></td></tr>
-      <tr><td>Review in a fresh context</td><td>Read-only subagent</td><td><code>.opencode/agents/reviewer.md</code> · subagent</td></tr>
+      <tr><td>Spec before you prompt</td><td>Read-only plan / interview</td><td><code>Shift+Tab</code> plan - <code>/plan</code> &amp; <code>/grill-me</code></td></tr>
+      <tr><td>Fresh context per task</td><td>Sessions</td><td><code>/new</code> - new conversation</td></tr>
+      <tr><td>Give it a check to run</td><td>Shell check, file refs</td><td><code>!bun test</code> - <code>@SPEC.md</code></td></tr>
+      <tr><td>Eliminate AI slop</td><td>Command / skill</td><td><code>/deslop</code> - <code>.agents/skills/deslop/SKILL.md</code></td></tr>
+      <tr><td>Review in a fresh context</td><td>Read-only subagent</td><td><code>.opencode/agents/reviewer.md</code> - subagent</td></tr>
       <tr><td>Skill = playbook</td><td>Skills, loaded on match</td><td><code>.agents/skills/*/SKILL.md</code> (both)</td></tr>
-      <tr><td>Enforce, don't ask</td><td>Permissions &amp; hooks</td><td><code>opencode.jsonc</code> · <code>.agents/hooks.json</code></td></tr>
-      <tr><td>Undo safely</td><td>Checkpoints / snapshots</td><td><code>/undo</code> · visual diff revert</td></tr>
+      <tr><td>Enforce, don't ask</td><td>Permissions &amp; hooks</td><td><code>opencode.jsonc</code> - <code>.agents/hooks.json</code></td></tr>
+      <tr><td>Undo safely</td><td>Checkpoints / snapshots</td><td><code>/undo</code> - visual diff revert</td></tr>
     </tbody>
   </table>
   <aside class="notes">This is the bridge slide: everything from Part 4 has a concrete home, and the core files (AGENTS.md + .agents/skills/) work in both OpenCode and Antigravity. MCP fits too, but leave it out of the demo so free model context stays clean.</aside>
 </section>
 
 <section>
-  <p class="kicker">The flow · follow along</p>
+  <p class="kicker">The flow - follow along</p>
   <h2>Nine steps, one tiny project</h2>
   <div class="flow9 stagger">
-    <div><b>Get the kit</b><code>curl … | tar xz</code><small>setup · bun + git</small></div>
-    <div><b>Pick a free model</b><code>/models · free tier</code><small>route by job</small></div>
-    <div><b>Interview → spec</b><code>plan · /grill-me</code><small>spec first</small></div>
-    <div><b>Build test-first</b><code>/new · @SPEC.md</code><small>fresh context · check</small></div>
+    <div><b>Get the kit</b><code>curl ⬦ | tar xz</code><small>setup - bun + git</small></div>
+    <div><b>Pick a free model</b><code>/models - free tier</code><small>route by job</small></div>
+    <div><b>Interview -  spec</b><code>plan - /grill-me</code><small>spec first</small></div>
+    <div><b>Build test-first</b><code>/new - @SPEC.md</code><small>fresh context - check</small></div>
     <div><b>Run the check yourself</b><code>!bun test</code><small>evidence</small></div>
     <div><b>Checkpoint</b><code>!git add -A</code><small>safe save point</small></div>
-    <div><b>Remove slop</b><code>/deslop · skill</code><small>AI slop</small></div>
+    <div><b>Remove slop</b><code>/deslop - skill</code><small>AI slop</small></div>
     <div><b>Fresh review</b><code>reviewer subagent</code><small>you own the merge</small></div>
     <div><b>Security pass</b><code>security-check skill</code><small>not a vibe</small></div>
   </div>
-  <aside class="notes">Project: a Bun + SQLite URL shortener API. Step numbers 1–9 match the kit page and README exactly. If something goes wrong at any step: /undo puts the prompt back so you can edit and resend (two-strike rule).</aside>
+  <aside class="notes">Project: a Bun + SQLite URL shortener API. Step numbers 1 - 9 match the kit page and README exactly. If something goes wrong at any step: /undo puts the prompt back so you can edit and resend (two-strike rule).</aside>
 </section>
 
 <section>
-  <p class="kicker">Steps 1–3 · setup and spec</p>
+  <p class="kicker">Steps 1 - 3 - setup and spec</p>
   <h2>Plan first, in a mode that can't edit</h2>
-  <div class="term"><div class="bar"><i></i><i></i><i></i><span>~/vibe-demo — opencode</span><span class="agent">plan</span></div><div class="body">
-<div class="row fragment rise"><span class="p">&gt;</span><span class="t">/models  →  opencode/big-pickle</span><span class="why">step 2 · free model</span></div>
-<div class="row fragment rise"><span class="p">&gt;</span><span class="t">Interview me one question at a time until you could write a spec for a Bun + SQLite URL shortener API.</span><span class="why">step 3 · spec first</span></div>
+  <div class="term"><div class="bar"><i></i><i></i><i></i><span>~/vibe-demo -  opencode</span><span class="agent">plan</span></div><div class="body">
+<div class="row fragment rise"><span class="p">&gt;</span><span class="t">/models -   opencode/big-pickle</span><span class="why">step 2 - free model</span></div>
+<div class="row fragment rise"><span class="p">&gt;</span><span class="t">Interview me one question at a time until you could write a spec for a Bun + SQLite URL shortener API.</span><span class="why">step 3 - spec first</span></div>
 <div class="out fragment rise">? Should short codes be random or user-chosen? What happens on a collision?</div>
 <div class="out fragment rise">? Who can create links: anyone, or only signed-in users? Is there a rate limit?</div>
-<div class="row fragment rise"><span class="p">&gt;</span><span class="t">Shift+Tab → build    Write that spec to SPEC.md.</span><span class="why">plan → build</span></div>
-<div class="out ok fragment rise">✓ wrote SPEC.md: 4 endpoints, 9 acceptance criteria</div>
+<div class="row fragment rise"><span class="p">&gt;</span><span class="t">Shift+Tab -  build    Write that spec to SPEC.md.</span><span class="why">plan -  build</span></div>
+<div class="out ok fragment rise"> - S wrote SPEC.md: 4 endpoints, 9 acceptance criteria</div>
 <span class="caret"></span></div></div>
   <p class="src">Illustrative session (OpenCode). In Antigravity: run <code>/grill-me</code> or Planning mode.</p>
   <aside class="notes">The plan agent can't touch project files, so the interview can't turn into premature code. The questions are the value: collisions and rate limits are decisions the AI would otherwise make silently with demo defaults.</aside>
 </section>
 
 <section>
-  <p class="kicker">Steps 4–6 · build with a check</p>
+  <p class="kicker">Steps 4 - 6 - build with a check</p>
   <h2>New session, carry the spec, not the chat</h2>
-  <div class="term"><div class="bar"><i></i><i></i><i></i><span>~/vibe-demo — opencode</span><span class="agent">build</span></div><div class="body">
-<div class="row fragment rise"><span class="p">&gt;</span><span class="t">/new</span><span class="why">step 4 · fresh context</span></div>
+  <div class="term"><div class="bar"><i></i><i></i><i></i><span>~/vibe-demo -  opencode</span><span class="agent">build</span></div><div class="body">
+<div class="row fragment rise"><span class="p">&gt;</span><span class="t">/new</span><span class="why">step 4 - fresh context</span></div>
 <div class="row fragment rise"><span class="p">&gt;</span><span class="t">Implement @SPEC.md test-first. Run bun test and show me the output.</span><span class="why">check</span></div>
-<div class="out fragment rise">… wrote test/links.test.ts (9 tests, all failing)<br>… wrote src/server.ts, src/db.ts</div>
-<div class="row fragment rise"><span class="p">&gt;</span><span class="t">!bun test</span><span class="why">step 5 · evidence</span></div>
-<div class="out ok fragment rise">9 pass · 0 fail</div>
-<div class="row fragment rise"><span class="p">&gt;</span><span class="t">!git add -A</span><span class="why">step 6 · checkpoint</span></div>
+<div class="out fragment rise">⬦ wrote test/links.test.ts (9 tests, all failing)<br>⬦ wrote src/server.ts, src/db.ts</div>
+<div class="row fragment rise"><span class="p">&gt;</span><span class="t">!bun test</span><span class="why">step 5 - evidence</span></div>
+<div class="out ok fragment rise">9 pass - 0 fail</div>
+<div class="row fragment rise"><span class="p">&gt;</span><span class="t">!git add -A</span><span class="why">step 6 - checkpoint</span></div>
 <span class="caret"></span></div></div>
   <p class="src">Illustrative session.</p>
-  <aside class="notes">Run the tests yourself with !: don't take the agent's word for "all tests pass". git add -A makes the index a save point AND stages new files so git diff HEAD in steps 7–8 sees them.</aside>
+  <aside class="notes">Run the tests yourself with !: don't take the agent's word for "all tests pass". git add -A makes the index a save point AND stages new files so git diff HEAD in steps 7 - 8 sees them.</aside>
 </section>
 
 <section>
-  <p class="kicker">Steps 7–9 · clean, review, secure</p>
+  <p class="kicker">Steps 7 - 9 - clean, review, secure</p>
   <h2>Then make it yours</h2>
-  <div class="term"><div class="bar"><i></i><i></i><i></i><span>~/vibe-demo — opencode</span><span class="agent">build</span></div><div class="body">
-<div class="row fragment rise"><span class="p">&gt;</span><span class="t">/deslop</span><span class="why">step 7 · AI slop</span></div>
+  <div class="term"><div class="bar"><i></i><i></i><i></i><span>~/vibe-demo -  opencode</span><span class="agent">build</span></div><div class="body">
+<div class="row fragment rise"><span class="p">&gt;</span><span class="t">/deslop</span><span class="why">step 7 - AI slop</span></div>
 <div class="out ok fragment rise">Removed 6 restating comments, 2 try/catch blocks around db reads, 1 unused helper. 9 pass.</div>
-<div class="row fragment rise"><span class="p">&gt;</span><span class="t">Use the reviewer subagent to review my changes.</span><span class="why">step 8 · fresh review</span></div>
+<div class="row fragment rise"><span class="p">&gt;</span><span class="t">Use the reviewer subagent to review my changes.</span><span class="why">step 8 - fresh review</span></div>
 <div class="out fragment rise">reviewer (deepseek-v4.1-flash-free, read-only): 1. POST /links accepts javascript: URLs (src/server.ts:41)</div>
-<div class="row fragment rise"><span class="p">&gt;</span><span class="t">Run the security-check skill.</span><span class="why">step 9 · security</span></div>
-<div class="out fragment rise">✗ 3. No rate limit on POST /links   ✗ 4. CORS is *</div>
+<div class="row fragment rise"><span class="p">&gt;</span><span class="t">Run the security-check skill.</span><span class="why">step 9 - security</span></div>
+<div class="out fragment rise"> - S 3. No rate limit on POST /links - S 4. CORS is *</div>
 <span class="caret"></span></div></div>
   <p class="src">Illustrative session. In Antigravity: ask to run the <code>deslop</code> and <code>security-check</code> skills.</p>
   <aside class="notes">The reviewer is a different model than the writer, can't edit, and only runs git diff/status. If a free model rotates out, edit the model line in .opencode/agents/reviewer.md or remove it to use your current model. If any step goes sideways: /undo.</aside>
@@ -843,13 +373,13 @@ Run bun test. Paste the failing output, then keep going until it passes.</code><
   <h2>The kit: portable files</h2>
   <div class="kitgrid">
     <div class="stagger" style="display:grid;gap:12px">
-      <div class="kitfile"><h4>AGENTS.md  (OpenCode · Antigravity)</h4><pre>- Run `bun test` after every change and show the output.
+      <div class="kitfile"><h4>AGENTS.md  (OpenCode - Antigravity)</h4><pre>- Run `bun test` after every change and show the output.
 - Never run git checkout / restore / reset / stash / clean.
-- Before you finish: delete comments that restate the code…</pre></div>
+- Before you finish: delete comments that restate the code⬦</pre></div>
       <div class="kitfile"><h4>.opencode/agents/reviewer.md</h4><pre>mode: subagent
 model: opencode/deepseek-v4.1-flash-free  # swap if rotated
-permissions: edit deny · shell deny · git diff*/status* allow</pre></div>
-      <div class="kitfile"><h4>.agents/skills/  (deslop · security-check) + /deslop</h4><pre>Portable SKILL.md playbooks — works in OpenCode &amp; Antigravity</pre></div>
+permissions: edit deny - shell deny - git diff*/status* allow</pre></div>
+      <div class="kitfile"><h4>.agents/skills/  (deslop - security-check) + /deslop</h4><pre>Portable SKILL.md playbooks -  works in OpenCode &amp; Antigravity</pre></div>
     </div>
     <div>
       <div class="qr"><svg role="img" aria-label="QR code for the follow-along kit" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 27 27" shape-rendering="crispEdges"><path stroke="#efe7da" d="M1 1.5h7m1 0h2m2 0h2m4 0h7M1 2.5h1m5 0h1m4 0h3m4 0h1m5 0h1M1 3.5h1m1 0h3m1 0h1m1 0h1m4 0h2m1 0h1m1 0h1m1 0h3m1 0h1M1 4.5h1m1 0h3m1 0h1m2 0h1m3 0h1m1 0h2m1 0h1m1 0h3m1 0h1M1 5.5h1m1 0h3m1 0h1m3 0h1m1 0h1m1 0h1m3 0h1m1 0h3m1 0h1M1 6.5h1m5 0h1m1 0h3m2 0h2m1 0h1m1 0h1m5 0h1M1 7.5h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7M13 8.5h1M1 9.5h1m1 0h1m3 0h2m1 0h2m5 0h1m2 0h1m2 0h1m1 0h1M2 10.5h1m1 0h3m1 0h1m2 0h2m1 0h1m1 0h2m1 0h2m1 0h1m1 0h2M2 11.5h3m1 0h3m1 0h1m1 0h3m1 0h1m1 0h1m1 0h1m1 0h2m1 0h1M2 12.5h1m3 0h1m1 0h1m2 0h2m2 0h4m1 0h1m1 0h1M1 13.5h1m3 0h1m1 0h1m4 0h2m3 0h1m1 0h1m5 0h1M2 14.5h1m1 0h3m2 0h1m6 0h2m1 0h2m3 0h2M1 15.5h3m1 0h1m1 0h1m4 0h1m1 0h1m1 0h4m2 0h2m1 0h1M3 16.5h2m1 0h1m3 0h1m1 0h2m1 0h3m1 0h4M1 17.5h2m3 0h2m2 0h1m2 0h1m1 0h1m1 0h5m2 0h1M9 18.5h1m1 0h2m1 0h1m2 0h1m3 0h1m3 0h1M1 19.5h7m1 0h1m1 0h3m3 0h1m1 0h1m1 0h1m3 0h1M1 20.5h1m5 0h1m2 0h1m2 0h1m1 0h3m3 0h1m3 0h1M1 21.5h1m1 0h3m1 0h1m2 0h3m3 0h6m2 0h1M1 22.5h1m1 0h3m1 0h1m2 0h1m1 0h3m2 0h2m2 0h1m1 0h2M1 23.5h1m1 0h3m1 0h1m1 0h1m2 0h1m2 0h1m2 0h1m1 0h3m1 0h2M1 24.5h1m5 0h1m2 0h1m4 0h1m1 0h2m1 0h2M1 25.5h7m1 0h1m1 0h1m1 0h1m2 0h2m1 0h1m2 0h1m2 0h1"/></svg>
@@ -865,28 +395,28 @@ permissions: edit deny · shell deny · git diff*/status* allow</pre></div>
   <blockquote class="huge">Structure scales.<br>Vibes don't.</blockquote>
   <p class="sub">Questions?</p>
   <p class="muted">Kit at <span data-kit-url>/kit/</span></p>
-  <aside class="notes">Close on structure, not speed. Tooling will change every quarter; the loop — spec, bounded work, checks, review, guardrails — is what survives. Then Q&amp;A, and leave the QR up for the kit.</aside>
+  <aside class="notes">Close on structure, not speed. Tooling will change every quarter; the loop -  spec, bounded work, checks, review, guardrails -  is what survives. Then Q&amp;A, and leave the QR up for the kit.</aside>
 </section>
 
 <section class="sources">
   <h2>Sources</h2>
   <ul>
-    <li>Anthropic · Best practices for Claude Code · code.claude.com/docs/en/best-practices</li>
-    <li>Anthropic · Improving frontend design through Skills, Nov 2025 · claude.com/resources</li>
-    <li>Osmani, Saboo, Kartakis (Google) · The New SDLC With Vibe Coding, 2026</li>
-    <li>Thoughtworks · From vibe coding to context engineering, Nov 2025</li>
-    <li>METR · Early-2025 AI developer productivity RCT, Jul 2025 · and experiment redesign, Feb 2026</li>
-    <li>B. Böckeler · Understanding Spec-Driven Development · martinfowler.com, Oct 2025</li>
-    <li>Mistral · How to Vibe Code: A Developer's Playbook, Apr 2026</li>
-    <li>P. Simmering · From Vibe Coding to Agentic Engineering · simmering.dev</li>
-    <li>Astra Security · Vibe Coding Security Risks Study · Keybrum · security statistics, Nov 2026</li>
-    <li>OpenCode docs · agents, commands, skills, instructions, models, TUI · opencode.ai/docs</li>
-    <li>Google Antigravity docs · getting started, rules, skills, CLI · antigravity.google/docs</li>
-    <li>OpenSpec docs · change folders, requirement deltas, validate, archive</li>
-    <li>Mutation and property testing · Stryker, mutmut, cargo-mutants, Hypothesis, fast-check</li>
-    <li>Anthropic · Prompt engineering: zero-shot, few-shot, examples · docs.claude.com</li>
-    <li>git worktree docs · git-scm.com/docs/git-worktree</li>
-    <li>/deslop · rohitg00/pro-workflow, fumiya-kume/claude-code · Cursor command</li>
+    <li>Anthropic - Best practices for Claude Code - code.claude.com/docs/en/best-practices</li>
+    <li>Anthropic - Improving frontend design through Skills, Nov 2025 - claude.com/resources</li>
+    <li>Osmani, Saboo, Kartakis (Google) - The New SDLC With Vibe Coding, 2026</li>
+    <li>Thoughtworks - From vibe coding to context engineering, Nov 2025</li>
+    <li>METR - Early-2025 AI developer productivity RCT, Jul 2025 - and experiment redesign, Feb 2026</li>
+    <li>B. Böckeler - Understanding Spec-Driven Development - martinfowler.com, Oct 2025</li>
+    <li>Mistral - How to Vibe Code: A Developer's Playbook, Apr 2026</li>
+    <li>P. Simmering - From Vibe Coding to Agentic Engineering - simmering.dev</li>
+    <li>Astra Security - Vibe Coding Security Risks Study - Keybrum - security statistics, Nov 2026</li>
+    <li>OpenCode docs - agents, commands, skills, instructions, models, TUI - opencode.ai/docs</li>
+    <li>Google Antigravity docs - getting started, rules, skills, CLI - antigravity.google/docs</li>
+    <li>OpenSpec docs - change folders, requirement deltas, validate, archive</li>
+    <li>Mutation and property testing - Stryker, mutmut, cargo-mutants, Hypothesis, fast-check</li>
+    <li>Anthropic - Prompt engineering: zero-shot, few-shot, examples - docs.claude.com</li>
+    <li>git worktree docs - git-scm.com/docs/git-worktree</li>
+    <li>/deslop - rohitg00/pro-workflow, fumiya-kume/claude-code - Cursor command</li>
   </ul>
   <aside class="notes">Leave this up during Q&amp;A. If someone challenges a number: METR for productivity, Astra and Keybrum for security, Google's SDLC paper for the framing, OpenCode &amp; Antigravity docs for the mechanics.</aside>
 </section>
