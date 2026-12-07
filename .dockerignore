@@ -1,0 +1,9 @@
+.git
+.github
+.idea
+assets
+docs
+scripts
+README.md
+Dockerfile
+.dockerignore
