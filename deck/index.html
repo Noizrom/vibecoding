@@ -15,7 +15,7 @@ try {
 <link rel="stylesheet" href="vendor/reveal/reset.css">
 <link rel="stylesheet" href="vendor/reveal/reveal.css">
 <link rel="stylesheet" href="vendor/plugin/highlight/monokai.css">
-<link rel="stylesheet" href="style.css?v=7">
+<link rel="stylesheet" href="style.css?v=9">
 </head>
 <body>
 <label class="theme-control">Theme
@@ -34,20 +34,19 @@ try {
   <h1>Agentic Coding</h1>
   <p class="sub">From Autocomplete to Autonomous Engineering</p>
   <p class="muted" style="margin-top:24px">Joerell, Rafael Joar, and Romeo</p>
-  <aside class="notes">Opening: Brief, practical overview of Agentic Coding -  what it is, how it differs from vibe coding, the core loop, best practices, real-world impact, and a hands-on activity at the end.</aside>
+  <aside class="notes">Opening: Brief, practical overview of Agentic Coding -  what it is, how it differs from vibe coding, the core loop, best practices, real-world impact.</aside>
 </section>
 
 <section>
   <p class="kicker">Agenda</p>
   <h2>What we'll cover</h2>
   <ol class="agenda stagger">
-    <li><span><b>The shift</b> - what agentic coding is &amp; how AI tools evolved</span></li>
+    <li><span><b>The shift</b> - what agentic coding is, how AI tools evolved &amp; (optional, press &darr;) what is inside an agent</span></li>
     <li><span><b>Agentic vs. Vibe</b> - planning, context, validation, scalability</span></li>
     <li><span><b>The loop &amp; practices</b> - gather, plan, implement, verify &amp; guardrails</span></li>
     <li><span><b>Impact &amp; takeaway</b> - real-world results and engineering judgment</span></li>
-    <li><span><b>Hands-on activity</b> - run the whole flow yourself on free models</span></li>
   </ol>
-  <aside class="notes">Concise 4-part walkthrough followed by the hands-on activity at the end.</aside>
+  <aside class="notes">Concise 4-part walkthrough.</aside>
 </section>
 
 <!-- ============ 1. WHAT IS AGENTIC CODING & EVOLUTION ============ -->
@@ -76,6 +75,7 @@ try {
   <aside class="notes">Agentic coding shifts the unit of work from a line of code to a complete engineering task across the codebase.</aside>
 </section>
 
+<section>
 <section>
   <p class="kicker">Evolution</p>
   <h2>Evolution of AI Coding Tools</h2>
@@ -106,9 +106,68 @@ try {
         <li>Tool use &amp; MCPs</li>
         <li>Verify-and-iterate loop</li>
       </ul>
+      <span class="downchip">Inside &darr;</span><ul class="tight" style="display:none">
+      </ul>
     </div>
   </div>
-  <aside class="notes">Each generation expanded the agent's reach: from tokens, to snippets, to full repository workflows with tool execution.</aside>
+  <aside class="notes">Each generation expanded the agent's reach: from tokens, to snippets, to full repository workflows with tool execution. Optional deep-dive: press down for a five-slide look inside an agentic system (model, harness, context, tools, parallel agents, ADE). Short on time or a mixed room: just press right.</aside>
+</section>
+<section>
+  <p class="kicker">Inside an agentic system &middot; 1 of 5</p>
+  <h2>Model + harness = agent</h2>
+  <div class="eq stagger">
+    <div class="card"><b>Model</b><p>Predicts text. Knows nothing about your repo until it's told or allowed to look.</p></div>
+    <div class="op">+</div>
+    <div class="card"><b>Harness</b><p>The program around it: tools, permissions, rules, sessions. OpenCode, Claude Code, Antigravity.</p></div>
+    <div class="op">=</div>
+    <div class="card good"><b>Agent</b><p>A model in a loop: read, run, edit, check, repeat.</p></div>
+  </div>
+  <p class="foot">Same model, different harness, very different results.</p>
+  <aside class="notes">Deflate the magic first. A model is a text predictor, not a database; it knows nothing about your repo until it is told or allowed to look. The harness (OpenCode, Claude Code, Antigravity) is what gives it tools, permissions and rules and runs the loop. An agent is just a model in that loop. Same model in a different harness behaves very differently, which is why the rest of the talk is about the harness, not the model.</aside>
+</section>
+<section>
+  <p class="kicker">Inside an agentic system &middot; 2 of 5</p>
+  <h2>Context: what the agent can see</h2>
+  <div class="ctxbar stagger">
+    <div style="flex:1">prompt</div><div style="flex:2">AGENTS.md &amp; rules</div><div style="flex:4">files read</div><div style="flex:5">tool output</div><div style="flex:3">history</div><div class="free" style="flex:3">free</div>
+  </div>
+  <ul class="tight" style="margin-top:28px">
+    <li>The window is finite, and quality drops as it fills</li>
+    <li>Everything competes for the same space, so curate it</li>
+    <li>Fresh session per task beats one long chat</li>
+  </ul>
+  <aside class="notes">Everything the agent sees competes for one finite window: your prompt, AGENTS.md and rules, files it has read, tool output, history. Quality drops as it fills, so the practice is curation: lean rules, only the files that matter, and a fresh session per task instead of one long chat.</aside>
+</section>
+<section>
+  <p class="kicker">Inside an agentic system &middot; 3 of 5</p>
+  <h2>Tools, MCP &amp; skills: how it reaches out</h2>
+  <div class="stagger three" style="margin-top:20px">
+    <div class="card"><b>Tools</b><p>Shell, git, file edits, browser. Each action is a tool call the harness can allow or deny.</p></div>
+    <div class="card"><b>MCP</b><p>The standard plug for new capabilities: a database, a ticket system, a design tool.</p></div>
+    <div class="card"><b>Skills</b><p>Playbooks loaded only when a task matches. Know-how, not a bigger prompt.</p></div>
+  </div>
+  <aside class="notes">This is how an agent reaches beyond text. Tools are the actions the harness allows: shell, git, file edits, browser. MCP is the standard plug for adding new ones, such as a database or ticket system. Skills are playbooks loaded only when a task matches, know-how rather than a bigger prompt. Each tool is a permission decision, which links to the governance slide later.</aside>
+</section>
+<section>
+  <p class="kicker">Inside an agentic system &middot; 4 of 5</p>
+  <h2>One agent to many</h2>
+  <div class="stagger two" style="margin-top:20px">
+    <div class="card"><b>What it needs</b><ul class="tight"><li>One task per agent, with a clear "done" check</li><li>One branch or <code>git worktree</code> per agent</li><li>A manager: you, or an orchestrator agent</li></ul></div>
+    <div class="card warn"><b>What it costs</b><ul class="tight"><li>Every agent re-reads context; tokens multiply</li><li>Shared files collide</li><li>Review becomes the bottleneck</li></ul></div>
+  </div>
+  <aside class="notes">Parallel agents need isolation: one task per agent with a clear done-check, one branch or git worktree each, and a manager (you or an orchestrator). The costs are real: every agent re-reads context so tokens multiply, shared files collide, and review becomes the bottleneck. Three agents in one folder is a merge conflict with extra steps.</aside>
+</section>
+<section>
+  <p class="kicker">Inside an agentic system &middot; 5 of 5</p>
+  <h2>ADE: where it all runs</h2>
+  <p class="sub">An <b>Agentic Development Environment</b> is a workspace built to direct agents, not just to edit files.</p>
+  <div class="stagger two" style="margin-top:16px">
+    <div class="card"><b>IDE: centered on files</b><ul class="tight"><li>You open a project and edit code</li><li>AI is a panel next to your cursor</li><li>One human, one working copy</li></ul></div>
+    <div class="card good"><b>ADE: centered on tasks</b><ul class="tight"><li>Hand a task to an agent</li><li>Each task gets its own branch or worktree</li><li>Watch many agents, review diffs in one place</li></ul></div>
+  </div>
+  <div class="models" style="margin-top:14px"><span>Warp</span><span>Google Antigravity 2.0</span><span>Cursor (agentic IDE)</span></div>
+  <aside class="notes">Same loop, different cockpit: an ADE does not change gather, plan, implement, verify. It changes where you run it: a task list instead of a file tree, each task isolated in its own branch/worktree, with progress and review in one view. The term was popularized by Warp 2.0 (June 2025); Antigravity 2.0 shipped as a standalone desktop app in May 2026. Honest caveat: the acronym is still settling (agent vs agentic), the line between an ADE and an agentic IDE is partly vendor marketing, and the tools are converging. Do not turn this into a tool bake-off. Press right to return to the main flow.</aside>
+</section>
 </section>
 
 <!-- ============ 2. AGENTIC VS VIBE CODING ============ -->
@@ -244,169 +303,10 @@ try {
 </section>
 
 
-<!-- ============ PART 5: HANDS-ON ============ -->
-<section class="divider"><span class="num">5</span><p class="kicker">Part 5 - hands-on</p><h2>Try it yourself</h2><p class="sub">OpenCode or Google Antigravity -  free models, and every practice from Part 4 is a file you drop into a repo.</p>
-  <aside class="notes">Hands-on: nine steps, one tiny project, free models. Everyone can follow in OpenCode (terminal) or Google Antigravity (IDE / App / agy CLI) using the exact same kit files. The point isn't the URL shortener -  it's driving the whole loop: plan, spec, implement, verify, deslop, review, security check.</aside>
-</section>
-
-<section>
-  <p class="kicker">Option A - OpenCode (terminal)</p>
-  <h2>Zero signup, one binary, built-in free models</h2>
-  <div class="stagger two">
-    <div>
-      <ul class="tight">
-        <li>Open source terminal agent. Also a desktop and web app.</li>
-        <li>Built-in <b>free models</b> through the <code>opencode</code> provider. Pick one with <code>/models</code>.</li>
-        <li>Reads <code>AGENTS.md</code>, <code>.agents/skills</code> and <code>.claude/skills</code>, so your files carry over.</li>
-      </ul>
-      <div class="models">
-        <span>big-pickle</span><span>deepseek-v4.1-flash-free</span><span>mimo-v2.6-flash-free</span><span>nemotron-3.5-super-vl-free</span><span>hy4-flash-free</span><span>+6 more</span>
-      </div>
-    </div>
-    <div class="card warn">
-      <b>Read before you paste</b>
-      <p>Free models are "for a limited time", and the list changes. Several keep prompts to improve the model. NVIDIA endpoints: no personal or confidential data.</p>
-      <p class="muted">Use the demo repo. Not company code, not secrets.</p>
-    </div>
-  </div>
-  <p class="src">opencode.ai/docs (free models) - <code>opencode models</code>, Dec 2026</p>
-  <aside class="notes">The free list on the slide is live today; it will change over time. That's the point of /models: don't hard-code. Free stealth models trade your prompts for access: fine for a toy repo, not for work code.</aside>
-</section>
-
-<section>
-  <p class="kicker">Option B - Google Antigravity (IDE - App - CLI)</p>
-  <h2>Prefer a visual IDE? Same kit, free tier</h2>
-  <div class="stagger two">
-    <div>
-      <ul class="tight">
-        <li>Full AI-first IDE / desktop app plus the <code>agy</code> terminal CLI (<code>antigravity.google/download</code>).</li>
-        <li><b>Free tier</b> with a personal Google account -  generous free Gemini model quotas out of the box.</li>
-        <li>Built-in <code>/plan</code>, <code>/grill-me</code>, inline visual diffs, terminal verification, and subagents.</li>
-        <li>Auto-discovers the <b>same</b> <code>AGENTS.md</code> and <code>.agents/skills/*/SKILL.md</code> from the kit.</li>
-      </ul>
-    </div>
-    <div class="card good">
-      <b>Same loop, visual tools</b>
-      <p>1. Open the extracted <code>vibe-demo</code> folder in Antigravity (or run <code>agy</code>).</p>
-      <p>2. Start with <code>/grill-me</code> or <b>Planning mode</b> to write <code>SPEC.md</code>.</p>
-      <p>3. Run the kit's portable <code>deslop</code> and <code>security-check</code> skills.</p>
-      <p class="muted">Check Terms &amp; Data Use on personal accounts -  keep demo work off company secrets.</p>
-    </div>
-  </div>
-  <p class="src">antigravity.google/docs - getting started, rules, skills, CLI</p>
-  <aside class="notes">Great alternative for teammates who prefer a VS Code-style visual diff viewer or desktop app over a terminal TUI. Because the kit puts skills in .agents/skills/ and rules in AGENTS.md, both OpenCode and Antigravity pick them up with zero rewrite -  proving the "same ideas, different harness" point live.</aside>
-</section>
-
-<section>
-  <p class="kicker">Map</p>
-  <h2>Every practice is a portable file</h2>
-  <table class="roles map stagger">
-    <thead><tr><th>You learned</th><th>Harness feature</th><th>Where (OpenCode - Antigravity)</th></tr></thead>
-    <tbody>
-      <tr><td>Only tell it what it can't see</td><td>Instructions</td><td><code>AGENTS.md</code> (both)</td></tr>
-      <tr><td>Spec before you prompt</td><td>Read-only plan / interview</td><td><code>Shift+Tab</code> plan - <code>/plan</code> &amp; <code>/grill-me</code></td></tr>
-      <tr><td>Fresh context per task</td><td>Sessions</td><td><code>/new</code> - new conversation</td></tr>
-      <tr><td>Give it a check to run</td><td>Shell check, file refs</td><td><code>!bun test</code> - <code>@SPEC.md</code></td></tr>
-      <tr><td>Eliminate AI slop</td><td>Command / skill</td><td><code>/deslop</code> - <code>.agents/skills/deslop/SKILL.md</code></td></tr>
-      <tr><td>Review in a fresh context</td><td>Read-only subagent</td><td><code>.opencode/agents/reviewer.md</code> - subagent</td></tr>
-      <tr><td>Skill = playbook</td><td>Skills, loaded on match</td><td><code>.agents/skills/*/SKILL.md</code> (both)</td></tr>
-      <tr><td>Enforce, don't ask</td><td>Permissions &amp; hooks</td><td><code>opencode.jsonc</code> - <code>.agents/hooks.json</code></td></tr>
-      <tr><td>Undo safely</td><td>Checkpoints / snapshots</td><td><code>/undo</code> - visual diff revert</td></tr>
-    </tbody>
-  </table>
-  <aside class="notes">This is the bridge slide: everything from Part 4 has a concrete home, and the core files (AGENTS.md + .agents/skills/) work in both OpenCode and Antigravity. MCP fits too, but leave it out of the demo so free model context stays clean.</aside>
-</section>
-
-<section>
-  <p class="kicker">The flow - follow along</p>
-  <h2>Nine steps, one tiny project</h2>
-  <div class="flow9 stagger">
-    <div><b>Get the kit</b><code>curl ⬦ | tar xz</code><small>setup - bun + git</small></div>
-    <div><b>Pick a free model</b><code>/models - free tier</code><small>route by job</small></div>
-    <div><b>Interview -  spec</b><code>plan - /grill-me</code><small>spec first</small></div>
-    <div><b>Build test-first</b><code>/new - @SPEC.md</code><small>fresh context - check</small></div>
-    <div><b>Run the check yourself</b><code>!bun test</code><small>evidence</small></div>
-    <div><b>Checkpoint</b><code>!git add -A</code><small>safe save point</small></div>
-    <div><b>Remove slop</b><code>/deslop - skill</code><small>AI slop</small></div>
-    <div><b>Fresh review</b><code>reviewer subagent</code><small>you own the merge</small></div>
-    <div><b>Security pass</b><code>security-check skill</code><small>not a vibe</small></div>
-  </div>
-  <aside class="notes">Project: a Bun + SQLite URL shortener API. Step numbers 1 - 9 match the kit page and README exactly. If something goes wrong at any step: /undo puts the prompt back so you can edit and resend (two-strike rule).</aside>
-</section>
-
-<section>
-  <p class="kicker">Steps 1 - 3 - setup and spec</p>
-  <h2>Plan first, in a mode that can't edit</h2>
-  <div class="term"><div class="bar"><i></i><i></i><i></i><span>~/vibe-demo -  opencode</span><span class="agent">plan</span></div><div class="body">
-<div class="row fragment rise"><span class="p">&gt;</span><span class="t">/models -   opencode/big-pickle</span><span class="why">step 2 - free model</span></div>
-<div class="row fragment rise"><span class="p">&gt;</span><span class="t">Interview me one question at a time until you could write a spec for a Bun + SQLite URL shortener API.</span><span class="why">step 3 - spec first</span></div>
-<div class="out fragment rise">? Should short codes be random or user-chosen? What happens on a collision?</div>
-<div class="out fragment rise">? Who can create links: anyone, or only signed-in users? Is there a rate limit?</div>
-<div class="row fragment rise"><span class="p">&gt;</span><span class="t">Shift+Tab -  build    Write that spec to SPEC.md.</span><span class="why">plan -  build</span></div>
-<div class="out ok fragment rise"> - S wrote SPEC.md: 4 endpoints, 9 acceptance criteria</div>
-<span class="caret"></span></div></div>
-  <p class="src">Illustrative session (OpenCode). In Antigravity: run <code>/grill-me</code> or Planning mode.</p>
-  <aside class="notes">The plan agent can't touch project files, so the interview can't turn into premature code. The questions are the value: collisions and rate limits are decisions the AI would otherwise make silently with demo defaults.</aside>
-</section>
-
-<section>
-  <p class="kicker">Steps 4 - 6 - build with a check</p>
-  <h2>New session, carry the spec, not the chat</h2>
-  <div class="term"><div class="bar"><i></i><i></i><i></i><span>~/vibe-demo -  opencode</span><span class="agent">build</span></div><div class="body">
-<div class="row fragment rise"><span class="p">&gt;</span><span class="t">/new</span><span class="why">step 4 - fresh context</span></div>
-<div class="row fragment rise"><span class="p">&gt;</span><span class="t">Implement @SPEC.md test-first. Run bun test and show me the output.</span><span class="why">check</span></div>
-<div class="out fragment rise">⬦ wrote test/links.test.ts (9 tests, all failing)<br>⬦ wrote src/server.ts, src/db.ts</div>
-<div class="row fragment rise"><span class="p">&gt;</span><span class="t">!bun test</span><span class="why">step 5 - evidence</span></div>
-<div class="out ok fragment rise">9 pass - 0 fail</div>
-<div class="row fragment rise"><span class="p">&gt;</span><span class="t">!git add -A</span><span class="why">step 6 - checkpoint</span></div>
-<span class="caret"></span></div></div>
-  <p class="src">Illustrative session.</p>
-  <aside class="notes">Run the tests yourself with !: don't take the agent's word for "all tests pass". git add -A makes the index a save point AND stages new files so git diff HEAD in steps 7 - 8 sees them.</aside>
-</section>
-
-<section>
-  <p class="kicker">Steps 7 - 9 - clean, review, secure</p>
-  <h2>Then make it yours</h2>
-  <div class="term"><div class="bar"><i></i><i></i><i></i><span>~/vibe-demo -  opencode</span><span class="agent">build</span></div><div class="body">
-<div class="row fragment rise"><span class="p">&gt;</span><span class="t">/deslop</span><span class="why">step 7 - AI slop</span></div>
-<div class="out ok fragment rise">Removed 6 restating comments, 2 try/catch blocks around db reads, 1 unused helper. 9 pass.</div>
-<div class="row fragment rise"><span class="p">&gt;</span><span class="t">Use the reviewer subagent to review my changes.</span><span class="why">step 8 - fresh review</span></div>
-<div class="out fragment rise">reviewer (deepseek-v4.1-flash-free, read-only): 1. POST /links accepts javascript: URLs (src/server.ts:41)</div>
-<div class="row fragment rise"><span class="p">&gt;</span><span class="t">Run the security-check skill.</span><span class="why">step 9 - security</span></div>
-<div class="out fragment rise"> - S 3. No rate limit on POST /links - S 4. CORS is *</div>
-<span class="caret"></span></div></div>
-  <p class="src">Illustrative session. In Antigravity: ask to run the <code>deslop</code> and <code>security-check</code> skills.</p>
-  <aside class="notes">The reviewer is a different model than the writer, can't edit, and only runs git diff/status. If a free model rotates out, edit the model line in .opencode/agents/reviewer.md or remove it to use your current model. If any step goes sideways: /undo.</aside>
-</section>
-
-<section>
-  <p class="kicker">Take it home</p>
-  <h2>The kit: portable files</h2>
-  <div class="kitgrid">
-    <div class="stagger" style="display:grid;gap:12px">
-      <div class="kitfile"><h4>AGENTS.md  (OpenCode - Antigravity)</h4><pre>- Run `bun test` after every change and show the output.
-- Never run git checkout / restore / reset / stash / clean.
-- Before you finish: delete comments that restate the code⬦</pre></div>
-      <div class="kitfile"><h4>.opencode/agents/reviewer.md</h4><pre>mode: subagent
-model: opencode/deepseek-v4.1-flash-free  # swap if rotated
-permissions: edit deny - shell deny - git diff*/status* allow</pre></div>
-      <div class="kitfile"><h4>.agents/skills/  (deslop - security-check) + /deslop</h4><pre>Portable SKILL.md playbooks -  works in OpenCode &amp; Antigravity</pre></div>
-    </div>
-    <div>
-      <div class="qr"><svg role="img" aria-label="QR code for the follow-along kit" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 27 27" shape-rendering="crispEdges"><path stroke="#efe7da" d="M1 1.5h7m1 0h2m2 0h2m4 0h7M1 2.5h1m5 0h1m4 0h3m4 0h1m5 0h1M1 3.5h1m1 0h3m1 0h1m1 0h1m4 0h2m1 0h1m1 0h1m1 0h3m1 0h1M1 4.5h1m1 0h3m1 0h1m2 0h1m3 0h1m1 0h2m1 0h1m1 0h3m1 0h1M1 5.5h1m1 0h3m1 0h1m3 0h1m1 0h1m1 0h1m3 0h1m1 0h3m1 0h1M1 6.5h1m5 0h1m1 0h3m2 0h2m1 0h1m1 0h1m5 0h1M1 7.5h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7M13 8.5h1M1 9.5h1m1 0h1m3 0h2m1 0h2m5 0h1m2 0h1m2 0h1m1 0h1M2 10.5h1m1 0h3m1 0h1m2 0h2m1 0h1m1 0h2m1 0h2m1 0h1m1 0h2M2 11.5h3m1 0h3m1 0h1m1 0h3m1 0h1m1 0h1m1 0h1m1 0h2m1 0h1M2 12.5h1m3 0h1m1 0h1m2 0h2m2 0h4m1 0h1m1 0h1M1 13.5h1m3 0h1m1 0h1m4 0h2m3 0h1m1 0h1m5 0h1M2 14.5h1m1 0h3m2 0h1m6 0h2m1 0h2m3 0h2M1 15.5h3m1 0h1m1 0h1m4 0h1m1 0h1m1 0h4m2 0h2m1 0h1M3 16.5h2m1 0h1m3 0h1m1 0h2m1 0h3m1 0h4M1 17.5h2m3 0h2m2 0h1m2 0h1m1 0h1m1 0h5m2 0h1M9 18.5h1m1 0h2m1 0h1m2 0h1m3 0h1m3 0h1M1 19.5h7m1 0h1m1 0h3m3 0h1m1 0h1m1 0h1m3 0h1M1 20.5h1m5 0h1m2 0h1m2 0h1m1 0h3m3 0h1m3 0h1M1 21.5h1m1 0h3m1 0h1m2 0h3m3 0h6m2 0h1M1 22.5h1m1 0h3m1 0h1m2 0h1m1 0h3m2 0h2m2 0h1m1 0h2M1 23.5h1m1 0h3m1 0h1m1 0h1m2 0h1m2 0h1m2 0h1m1 0h3m1 0h2M1 24.5h1m5 0h1m2 0h1m4 0h1m1 0h2m1 0h2M1 25.5h7m1 0h1m1 0h1m1 0h1m2 0h2m1 0h1m2 0h1m2 0h1"/></svg>
-</div>
-      <p style="margin-top:14px"><code data-kit-url>/kit/</code></p>
-      <p class="muted">Steps, archive, OpenCode &amp; Antigravity setup.</p>
-    </div>
-  </div>
-  <aside class="notes">The kit is plain markdown: AGENTS.md, portable skills in .agents/skills/ (read by both OpenCode and Antigravity), plus OpenCode's /deslop command and read-only reviewer subagent.</aside>
-</section>
-
 <section class="quote">
   <blockquote class="huge">Structure scales.<br>Vibes don't.</blockquote>
   <p class="sub">Questions?</p>
-  <p class="muted">Kit at <span data-kit-url>/kit/</span></p>
-  <aside class="notes">Close on structure, not speed. Tooling will change every quarter; the loop -  spec, bounded work, checks, review, guardrails -  is what survives. Then Q&amp;A, and leave the QR up for the kit.</aside>
+  <aside class="notes">Close on structure, not speed. Tooling will change every quarter; the loop -  spec, bounded work, checks, review, guardrails -  is what survives. Then Q&amp;A.</aside>
 </section>
 
 <section class="sources">
@@ -420,16 +320,14 @@ permissions: edit deny - shell deny - git diff*/status* allow</pre></div>
     <li>B. Böckeler - Understanding Spec-Driven Development - martinfowler.com, Oct 2025</li>
     <li>Mistral - How to Vibe Code: A Developer's Playbook, Apr 2026</li>
     <li>P. Simmering - From Vibe Coding to Agentic Engineering - simmering.dev</li>
+    <li>Warp - What Is an Agentic Development Environment? - warp.dev/articles; Augment - Agentic IDE vs ADE; AWS Builder Center - Beyond the IDE</li>
     <li>Astra Security - Vibe Coding Security Risks Study - Keybrum - security statistics, Nov 2026</li>
-    <li>OpenCode docs - agents, commands, skills, instructions, models, TUI - opencode.ai/docs</li>
-    <li>Google Antigravity docs - getting started, rules, skills, CLI - antigravity.google/docs</li>
     <li>OpenSpec docs - change folders, requirement deltas, validate, archive</li>
     <li>Mutation and property testing - Stryker, mutmut, cargo-mutants, Hypothesis, fast-check</li>
     <li>Anthropic - Prompt engineering: zero-shot, few-shot, examples - docs.claude.com</li>
     <li>git worktree docs - git-scm.com/docs/git-worktree</li>
-    <li>/deslop - rohitg00/pro-workflow, fumiya-kume/claude-code - Cursor command</li>
   </ul>
-  <aside class="notes">Leave this up during Q&amp;A. If someone challenges a number: METR for productivity, Astra and Keybrum for security, Google's SDLC paper for the framing, OpenCode &amp; Antigravity docs for the mechanics.</aside>
+  <aside class="notes">Leave this up during Q&amp;A. If someone challenges a number: METR for productivity, Astra and Keybrum for security, Google's SDLC paper for the framing, vendor docs for tool mechanics.</aside>
 </section>
 
 </div>
@@ -459,7 +357,7 @@ window.addEventListener('storage', e => {
 const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 Reveal.initialize({
   hash: true, slideNumber: 'c/t', progress: true, controls: true,
-  width: 1280, height: 720, margin: 0.04, center: false,
+  width: 1280, height: 720, margin: 0.04, center: false, controlsLayout: 'edges',
   transition: calm ? 'none' : 'slide', transitionSpeed: 'fast', backgroundTransition: 'none',
   plugins: [RevealNotes, RevealHighlight]
 });
@@ -479,9 +377,6 @@ function countUp(slide) {
     };
     el._raf = requestAnimationFrame(tick);
   });
-}
-if (location.host) {
-  document.querySelectorAll('[data-kit-url]').forEach(el => { el.textContent = location.host + '/kit'; });
 }
 Reveal.on('ready', e => countUp(e.currentSlide));
 Reveal.on('slidechanged', e => countUp(e.currentSlide));

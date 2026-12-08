@@ -59,7 +59,7 @@ def main() -> None:
         base = f'http://127.0.0.1:{server.server_port}'
         checked = set()
         try:
-            for page in ('/', '/kit/'):
+            for page in ('/', '/handson/', '/kit/'):
                 url = base + page
                 html = LocalAssets()
                 html.feed(read_url(url).decode())
@@ -72,7 +72,7 @@ def main() -> None:
         finally:
             server.shutdown()
             thread.join()
-    print(f'Deck and kit served successfully; verified {len(checked)} local links and assets')
+    print(f'Deck, hands-on and kit served successfully; verified {len(checked)} local links and assets')
 
 
 if __name__ == '__main__':

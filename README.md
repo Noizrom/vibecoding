@@ -17,6 +17,7 @@ Captured from the running local site. The kit uses an illustrative exercise; no 
 
 ## Structure
 
+- `deck/handson/index.html` — hidden hands-on companion deck (not linked from the main deck; `/handons/` redirects to it).
 - `deck/index.html` & `deck/style.css` — self-contained Reveal.js presentation (offline fonts, dark/light theme toggle, speaker notes via `S`).
 - `deck/kit/index.html` — follow-along web page with prerequisites, OpenCode & Antigravity setup, and copyable prompts.
 - `deck/kit/vibe-demo/` — starter kit files (`AGENTS.md`, `.agents/skills/`, `.opencode/`).
